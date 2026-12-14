@@ -1,0 +1,48 @@
+.card {
+  background: var(--card);
+  border-radius: 26px;
+  padding: clamp(18px, 4vw, 30px);
+  border: 2px solid var(--line);
+}
+.card b {
+  color: var(--red);
+}
+.head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.icon {
+  width: 56px;
+  height: 56px;
+  flex: none;
+}
+.titles {
+  flex: 1 1 160px;
+}
+.titles small {
+  color: var(--soft);
+  font-size: 15px;
+}
+.titles h2 {
+  font-size: clamp(24px, 5vw, 32px);
+}
+.text {
+  font-size: 20px;
+  line-height: 1.6;
+  margin: 0 0 10px;
+}
+.fact {
+  background: var(--bg);
+  border: 2px dashed var(--ochre);
+  border-radius: 18px;
+  padding: 12px 14px;
+  font-size: 18px;
+  margin-top: 14px;
+}
+.fact strong {
+  display: block;
+  color: var(--red);
+}

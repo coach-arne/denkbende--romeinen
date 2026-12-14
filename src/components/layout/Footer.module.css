@@ -1,0 +1,25 @@
+.foot {
+  background: var(--red);
+  color: #fff;
+}
+.foot summary {
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.foot p {
+  margin: 8px 0;
+  max-width: 70ch;
+  font-size: 16px;
+}
+.reset {
+  background: #ffffff26;
+  color: #fff;
+  border-radius: 12px;
+  padding: 0 14px;
+  min-height: 44px;
+  font-weight: 700;
+  margin-top: 6px;
+}

@@ -1,0 +1,8 @@
+.star {
+  width: 22px;
+  height: 22px;
+  fill: var(--star-off, var(--line));
+}
+.on {
+  fill: var(--star-on, var(--ochre));
+}

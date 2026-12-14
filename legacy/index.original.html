@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grieken en Romeinen</title>
+<meta name="claude:search" content="Een interactieve leer- en oefenapp voor kinderen over de oude Grieken en de Romeinen. Je leest korte leerkaartjes per les, laat ze voorlezen en speelt quizjes met meerkeuze, waar of niet waar, koppelen, volgorde en Romeinse cijfers, met sterren en munten als beloning, plus grote oefentoetsen. Warme kleuren met een kip met legerhelm als gids. Ook bekend als oefentoets, flashcards of educatief spel over geschiedenis en wereldoriëntatie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1312);--ink:light-dark(#2a1f1a,#f7efe7);--soft:light-dark(#6e5d52,#cbb9ab);--card:light-dark(#fff3d6,#2c211d);--line:light-dark(#efd9a6,#4b3a32);--red:light-dark(#a02c25,#b8392f);--blue:light-dark(#1f5f8b,#5aa2d6);--ochre:#f2b33d;--ok:light-dark(#2e7a33,#79c97c);--okbg:light-dark(#e4f4e2,#1d331f);--bad:light-dark(#b3261e,#ff9086);--badbg:light-dark(#fde3df,#3d1f1b);--sky1:light-dark(#ffc76e,#2d1d3d);--sky2:light-dark(#ffeccb,#8a4636);--far:light-dark(#b98d78,#4d3244);--smoke:light-dark(#f3ece4,#8c7f86);--hill:light-dark(#a8b56e,#3a4630);--hill2:light-dark(#93a35c,#2f3a28);--stone:light-dark(#e7c48e,#9c7b55);--stone2:light-dark(#c99f66,#6f5439);--marble:light-dark(#fbf6ee,#d9cfc2);--marble2:light-dark(#ddd0bf,#b3a796);--tree:light-dark(#3f6b34,#1f3a22);--ground:light-dark(#dcb878,#4a3424);--road:light-dark(#c4a272,#3a2a1e);--sun:light-dark(#fff4c9,#f3e6c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Andika,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{line-height:1.15;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
+.st{width:22px;height:22px;fill:var(--line)}.st.on{fill:var(--ochre)}
+.spk{display:inline-flex;align-items:center;gap:6px;background:var(--ochre);color:#2a1f1a;border-radius:99px;padding:0 14px;min-height:44px;font-weight:700;font-size:16px;flex:none}
+.spk svg{width:22px;height:22px}
+.pri,.sec{min-height:56px;padding:0 24px;border-radius:18px;font-weight:700;font-size:19px}
+.pri{background:var(--red);color:#fff;box-shadow:0 4px 0 #0003}.sec{background:var(--card);border:2px solid var(--line)}
+.ghost{min-height:44px;padding:0 10px;border-radius:12px;font-weight:700;color:var(--red);font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="pullus" viewBox="0 0 120 120">
+<ellipse cx="62" cy="113" rx="30" ry="5" fill="#000" opacity=".18"/>
+<path d="M52 94v16M46 110h11M70 94v16M66 110h11" stroke="#e58a1f" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path d="M30 74C14 70 10 50 18 42c3 10 9 16 16 18z" fill="#efe1c9"/>
+<path d="M32 64C22 54 24 36 34 32c-1 10 3 17 8 21z" fill="#f8efe0"/>
+<ellipse cx="60" cy="74" rx="32" ry="26" fill="#fffaf2"/>
+<path d="M28 76c3 13 16 24 32 24s29-11 32-24c-6 9-18 14-32 14s-26-5-32-14z" fill="#ead9bf"/>
+<path d="M40 72c8-10 26-10 32 2-6 13-24 14-32-2z" fill="#f1e3cc"/>
+<path d="M48 70c6 2 12 2 18 0M46 76c7 3 15 3 22 0" stroke="#dcc6a5" stroke-width="2" fill="none" stroke-linecap="round"/>
+<circle cx="76" cy="52" r="18" fill="#fffaf2"/>
+<path d="M92 52l13 5-13 5z" fill="#f2a12c"/><path d="M92 57h13l-13 5z" fill="#d98a17"/>
+<path d="M91 63c4 1 5 8 1 10-3-2-4-7-1-10z" fill="#d23a2c"/>
+<circle cx="84" cy="54" r="3.6" fill="#241c18"/><circle cx="85.3" cy="52.7" r="1.2" fill="#fff"/>
+<circle cx="86" cy="61" r="3" fill="#f4a49a" opacity=".75"/>
+<path d="M57 46a19 19 0 0 1 38 0z" fill="#bcc5cc"/>
+<path d="M76 27a19 19 0 0 1 19 19H76z" fill="#97a3ac"/>
+<rect x="55" y="44" width="42" height="5" rx="2" fill="#d7a63b"/>
+<path d="M64 48h8v11l-4 3-4-3z" fill="#bcc5cc"/>
+<rect x="74" y="22" width="5" height="6" fill="#d7a63b"/>
+<path d="M62 25c0-14 30-14 30 0z" fill="#c62f2a"/>
+<path d="M67 23v-6M72 22v-8M77 22v-8M82 22v-8M87 23v-6" stroke="#9e221e" stroke-width="1.6" stroke-linecap="round"/>
+</symbol>
+</svg>
+
+<style>
+.top{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:8px;background:var(--red);color:#fff;padding:8px max(16px,4vw)}
+.brand{font:700 clamp(20px,5vw,28px)/1 Cinzel,Georgia,serif;margin-right:auto;min-height:44px;display:flex;align-items:center;color:#fff;padding:0}
+.pill{display:flex;align-items:center;gap:6px;background:#ffffff26;border-radius:99px;padding:6px 12px;min-height:44px;font-weight:700;color:#fff}
+.pill svg{width:22px;height:22px}.pill .st{fill:var(--ochre)}
+</style>
+<header class="top">
+<button class="brand" data-act="home" aria-label="Naar de kaart">Wereld</button>
+<span class="pill" title="Munten"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f2b33d"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#b9801c" stroke-width="1.6"/><circle cx="12" cy="12" r="2.2" fill="#b9801c"/></svg><b id="cd">0</b></span>
+<span class="pill" title="Sterren"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg><b id="cs">0</b></span>
+<button class="pill" id="snd" data-act="snd" aria-label="Geluid aan of uit"></button>
+</header>
+
+<div id="home">
+<style>
+.hero{background:var(--sky2);padding-bottom:16px}
+.scene{display:block;width:100%;height:clamp(240px,34vw,420px)}
+.scene text{font:700 20px Andika,sans-serif;fill:var(--ink)}
+.scene .halo{paint-order:stroke;stroke:var(--stone);stroke-width:5px;stroke-linejoin:round}
+.bub{position:relative;max-width:720px;margin:-8px max(16px,4vw) 0;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:10px 16px;font-size:clamp(15px,2vw,19px);line-height:1.4;box-shadow:0 3px 0 #0002}
+@media (min-width:800px){.bub{margin-inline:auto}}
+.bub h1{font:700 clamp(22px,3.6vw,36px)/1.05 Cinzel,Georgia,serif;color:var(--red);margin-bottom:6px}
+.bub::after{content:"";position:absolute;top:-10px;left:50%;margin-left:-10px;border:10px solid transparent;border-bottom-color:var(--bg);border-top:0}
+</style>
+<section class="hero">
+<svg class="scene" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Landschap uit de oudheid met de Akropolis, een Romeins aquaduct, de vulkaan Vesuvius en Pullus de kip met een legerhelm">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+<pattern id="arcs" width="50" height="72" patternUnits="userSpaceOnUse" x="0" y="162"><path d="M0 0H50V72H43V36A18 18 0 0 0 7 36V72H0Z" style="fill:var(--stone)"/><path d="M43 30V72H50V0H46V30Z" style="fill:var(--stone2)"/></pattern>
+</defs>
+<rect width="800" height="300" fill="url(#sky)"/>
+<circle cx="720" cy="70" r="30" style="fill:var(--sun)"/>
+<path d="M140 150Q200 104 255 100Q315 104 360 150Z" style="fill:var(--hill)"/>
+<path d="M255 100Q315 104 360 150H262Z" style="fill:var(--hill2)"/>
+<path d="M210 86 255 66 300 86Z" style="fill:var(--marble)"/>
+<path d="M255 66 300 86H255Z" style="fill:var(--marble2)"/>
+<rect x="210" y="86" width="90" height="5" style="fill:var(--marble2)"/>
+<g style="fill:var(--marble)"><rect x="214" y="91" width="6" height="14"/><rect x="228" y="91" width="6" height="14"/><rect x="242" y="91" width="6" height="14"/><rect x="256" y="91" width="6" height="14"/><rect x="270" y="91" width="6" height="14"/><rect x="284" y="91" width="6" height="14"/></g>
+<rect x="206" y="105" width="98" height="5" style="fill:var(--marble2)"/>
+<text x="255" y="56" text-anchor="middle">Akropolis</text>
+<g transform="translate(-60 0)">
+<g style="fill:var(--smoke)" opacity=".9"><circle cx="612" cy="98" r="14"/><circle cx="628" cy="84" r="18"/><circle cx="650" cy="76" r="14"/><circle cx="668" cy="82" r="11"/></g>
+<path d="M440 232L586 112Q612 100 638 112L800 232Z" style="fill:var(--far)"/>
+<path d="M612 105Q628 104 638 112L800 232H690Z" fill="#000" opacity=".1"/>
+<path d="M598 108Q612 102 626 108L620 122 612 114 604 124Z" fill="#e8662a"/>
+<text x="578" y="128" text-anchor="end">Vesuvius</text>
+</g>
+<path d="M0 222C120 186 230 200 330 210S600 196 800 214V300H0Z" style="fill:var(--hill)"/>
+<rect x="0" y="144" width="800" height="5" style="fill:var(--stone)"/>
+<rect x="0" y="149" width="800" height="13" style="fill:var(--stone2)"/>
+<rect x="0" y="162" width="800" height="72" fill="url(#arcs)"/>
+<text class="halo" x="476" y="186">aquaduct</text>
+<g style="fill:var(--tree)"><ellipse cx="70" cy="214" rx="11" ry="40"/><ellipse cx="98" cy="222" rx="8" ry="30"/><ellipse cx="200" cy="222" rx="8" ry="28"/><ellipse cx="584" cy="224" rx="7" ry="26"/><ellipse cx="742" cy="214" rx="11" ry="40"/></g>
+<path d="M0 236C220 224 580 224 800 238V300H0Z" style="fill:var(--ground)"/>
+<path d="M352 300L388 232H414L470 300Z" style="fill:var(--road)"/>
+<path d="M366 286h24M394 286h28M374 268h20M398 268h22M382 252h16M402 252h14" stroke="#000" stroke-opacity=".14" stroke-width="2"/>
+<use href="#pullus" x="342" y="172" width="122" height="122"/>
+</svg>
+<div class="bub"><h1>Op reis naar Athene en Rome</h1>Salve! Ik ben Pullus, de Romeinse kip. Reis met me mee naar de oude Grieken en de Romeinen. Lees de kaartjes, speel de quiz en verdien munten!</div>
+</section>
+
+<style>
+.band{padding-block:clamp(22px,4vw,48px);padding-inline:max(16px,4vw)}
+.wrap{max-width:1100px;margin:0 auto}
+.wrap>h2{font-size:clamp(26px,5vw,36px)}
+.wrap>p{margin:6px 0 0;color:var(--soft)}
+.mh{font-size:clamp(22px,4vw,28px);margin:26px 0 12px;display:flex;align-items:center;gap:10px}
+.mh::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--c,var(--red));flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.les{display:flex;gap:14px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px;min-height:100px;transition:transform .15s}
+.les:active{transform:scale(.98)}
+.les .ic{width:64px;height:64px;flex:none}
+.les>span{display:block;flex:1}
+.les small{display:block;color:var(--soft);font-size:15px}
+.les b{display:block;font-size:20px;line-height:1.2}
+.stars{display:flex;gap:2px;margin-top:4px}
+.les.gr{border-left:8px solid var(--blue)}
+.les.big{background:var(--red);border-color:var(--red);color:#fff}
+.les.big small{color:#ffe0bd}.les.big .st{fill:#ffffff40}.les.big .st.on{fill:var(--ochre)}
+</style>
+<section class="band">
+<div class="wrap">
+<h2>Kies een les</h2>
+<p>Lees eerst de kaartjes, speel dan de quiz. Per les kun je 3 sterren verdienen.</p>
+<div id="map"></div>
+</div>
+</section>
+
+<style>
+.foot{background:var(--red);color:#fff}
+.foot summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.foot p{margin:8px 0;max-width:70ch;font-size:16px}
+.foot button{background:#ffffff26;color:#fff;border-radius:12px;padding:0 14px;min-height:44px;font-weight:700;margin-top:6px}
+</style>
+<footer class="foot band">
+<details class="wrap">
+<summary>Voor ouders</summary>
+<p>Deze oefenapp volgt de toetswijzer Wereld (blz. 70 en 71): lessen 3, 7, 10 en 12 over de oude Grieken en lessen 15 tot en met 29 over de Romeinen, inclusief de leertips uit de kolom 'Tip om te leren'. De kaartjes vatten de leerdoelen samen in eenvoudige taal. Het werkboek (blz. 7 tot 61) blijft de basis: vergelijk bij twijfel met wat in de klas gezien is, zeker voor de kaartopdrachten.</p>
+<p>Een lesquiz kiest telkens 10 vragen uit een grotere reeks; de grote toetsen kiezen telkens andere vragen. Voorlezen gebruikt de Nederlandse stem van het toestel. Sterren en munten worden alleen in deze browser bewaard.</p>
+<button id="reset" data-act="reset">Voortgang wissen</button>
+</details>
+</footer>
+</div>
+
+<style>
+.stage{max-width:760px;margin:0 auto;padding:14px max(16px,4vw) 48px}
+.crumb{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--soft);font-size:15px;margin-bottom:10px}
+.crumb .ghost{padding-left:0}
+.lcard{background:var(--card);border-radius:26px;padding:clamp(18px,4vw,30px);border:2px solid var(--line)}
+.lhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.lhead .ic{width:56px;height:56px;flex:none}
+.lhead>div{flex:1 1 160px}
+.lhead small{color:var(--soft);font-size:15px}
+.lhead h2{font-size:clamp(24px,5vw,32px)}
+.lcard p{font-size:20px;line-height:1.6;margin:0 0 10px}
+.lcard p b,.lcard li b{color:var(--red)}
+.lcard ul{margin:0 0 6px;padding-left:22px;font-size:19px;line-height:1.5}.lcard li{margin:6px 0}
+.weetje{background:var(--bg);border:2px dashed var(--ochre);border-radius:18px;padding:12px 14px;font-size:18px;margin-top:14px}
+.weetje strong{display:block;color:var(--red)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 8px}
+.steps span{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:6px 10px;font-weight:700;font-size:17px}
+.steps i{color:var(--red);font-style:normal;font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-bottom:6px}
+.two>div{background:var(--bg);border-radius:16px;padding:12px 14px}
+.two h3{font-size:18px;color:var(--red)}.two ul{font-size:17px;margin:6px 0 0}
+.two p{font-size:17px;line-height:1.45;margin:4px 0}
+.two svg{width:20px;height:20px;vertical-align:-4px}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px;margin:8px 0}
+.nums div{background:var(--bg);border-radius:14px;padding:8px;text-align:center;font-weight:700}
+.nums b{display:block;font:700 30px/1.1 Cinzel,Georgia,serif;color:var(--red)}
+.nums.gk b{font:700 26px/1.2 Georgia,"Times New Roman",serif}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.dots i{width:10px;height:10px;border-radius:5px;background:var(--line)}.dots i.on{background:var(--red);width:26px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:14px}
+.nav .pri{flex:1 1 auto;max-width:320px;margin-left:auto}
+.skip{display:block;margin:10px auto 0}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:var(--ochre);border-radius:6px;transition:width .3s}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--soft);font-size:16px}
+h2.q{font-size:clamp(22px,4.6vw,28px);margin:10px 0 16px;line-height:1.3}
+.opts,.pool{display:grid;gap:10px}
+.opt,.mt,.pool button{min-height:58px;padding:10px 16px;border-radius:16px;background:var(--card);border:3px solid var(--line);text-align:left;font-size:19px;font-weight:700;line-height:1.3;transition:transform .1s}
+.opt:active,.mt:active,.pool button:active{transform:scale(.98)}
+.opt.rom{font:700 24px Cinzel,Georgia,serif;text-align:center}
+.opt:disabled,.mt:disabled{cursor:default;color:inherit}
+.opt:disabled:not(.ok):not(.bad){opacity:.5}
+.ok{background:var(--okbg)!important;border-color:var(--ok)!important}
+.bad{background:var(--badbg)!important;border-color:var(--bad)!important}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.match>div{display:grid;gap:10px;align-content:start}
+.mt{font-size:17px;min-height:66px;padding:8px 10px;overflow-wrap:anywhere}
+.mt.sel{border-color:var(--ochre);background:var(--bg)}
+.hint{color:var(--soft);font-size:16px;margin:10px 0}
+.slots{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px;counter-reset:s}
+.slots li{counter-increment:s;display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border-radius:14px;border:3px dashed var(--line);font-weight:700}
+.slots li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center}
+.slots li.f{border-style:solid;background:var(--card)}
+.fb{margin-top:18px;border-radius:20px;padding:16px;border:3px solid}
+.fbh{display:flex;align-items:center;gap:10px;font-size:22px;flex-wrap:wrap}.fbh b{flex:1}.fbh>svg{width:38px;height:38px;flex:none}
+.fb p{margin:8px 0 12px;font-size:19px}.fb ol{margin:0 0 12px;padding-left:24px;font-size:18px}
+.fb .pri{width:100%}
+.res{text-align:center}
+.res .mas{width:150px;height:150px;animation:hop .9s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-10px)}}
+.res h2{font-size:clamp(26px,6vw,38px)}
+.bigst{display:flex;justify-content:center;gap:8px;margin:12px 0}.bigst .st{width:54px;height:54px}
+.score{font-size:22px;font-weight:700;margin:0}
+.earn{display:inline-flex;gap:8px;align-items:center;background:var(--card);border-radius:99px;padding:6px 16px;font-weight:700;margin:10px 0}
+.earn svg{width:24px;height:24px}
+.res h3{margin-top:18px;font-size:22px}
+.rows{text-align:left;display:grid;gap:12px;margin:12px 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:17px}
+.row .tr{grid-column:1/-1;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.row .tr i{display:block;height:100%;background:var(--ok)}.row .tr i.low{background:var(--ochre)}
+.row .ghost{grid-column:1/-1;justify-self:start;padding-left:0}
+.btns{display:grid;gap:10px;margin-top:16px}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.conf i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+<main id="view" hidden></main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=s=>String(s).replace(/<[^>]+>/g,' ').replace(/→/g,', ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const sp=r=>String(r).split('').join(' ');
+
+const YES=`<svg viewBox="0 0 24 24" aria-label="ja"><circle cx="12" cy="12" r="11" fill="#2e8b3a"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const NO=`<svg viewBox="0 0 24 24" aria-label="nee"><circle cx="12" cy="12" r="11" fill="#c62f2a"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+const SPK=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+const MUTE=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+const COIN=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f2b33d"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#b9801c" stroke-width="1.6"/><circle cx="12" cy="12" r="2.2" fill="#b9801c"/></svg>`;
+const star=on=>`<svg class="st${on?' on':''}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>`;
+const stars=n=>[0,1,2].map(k=>star(k<n)).join('');
+
+const laurel=(()=>{let s='';for(let k=0;k<7;k++){const d=195+k*21,a=d*Math.PI/180,x=32+20*Math.sin(a),y=34-20*Math.cos(a),f=k%2?'#5f9f4a':'#3f7d3a';s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="7" ry="3.3" fill="${f}" transform="rotate(${d+25} ${x.toFixed(1)} ${y.toFixed(1)})"/><ellipse cx="${(64-x).toFixed(1)}" cy="${y.toFixed(1)}" rx="7" ry="3.3" fill="${f}" transform="rotate(${-(d+25)} ${(64-x).toFixed(1)} ${y.toFixed(1)})"/>`}return `<svg class="ic" viewBox="0 0 64 64" aria-hidden="true">${s}<path d="M28 53l-6 9 6-2 2 4 2-9zM36 53l6 9-6-2-2 4-2-9z" fill="#f2b33d"/><circle cx="32" cy="53" r="3" fill="#f2b33d"/></svg>`})();
+
+const I={
+acro:`<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M2 58C10 42 20 36 32 36s22 6 30 22z" fill="#a8b56e"/><path d="M32 36c12 0 22 6 30 22H40c-2-12-4-18-8-22z" fill="#8c9a57"/><path d="M14 22 32 12l18 10z" fill="#f4ece0"/><path d="M32 12l18 10H32z" fill="#d9ccba"/><rect x="14" y="22" width="36" height="3" fill="#e6dac8"/><g fill="#f6efe4"><rect x="16" y="25" width="3" height="10"/><rect x="23" y="25" width="3" height="10"/><rect x="30" y="25" width="3" height="10"/><rect x="37" y="25" width="3" height="10"/><rect x="44" y="25" width="3" height="10"/></g><rect x="12" y="35" width="40" height="3" fill="#d3c4b0"/></svg>`,
+amph:`<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="60" rx="12" ry="2.5" fill="#000" opacity=".12"/><path d="M27 14c-8 0-11 8-8 13M37 14c8 0 11 8 8 13" stroke="#a9521f" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M26 7h12v4h-2v5c9 3 14 12 14 22 0 9-6 16-12 19l1 3H25l1-3c-6-3-12-10-12-19 0-10 5-19 14-22v-5h-2z" fill="#c8682f"/><path d="M33 11h3v5c9 3 14 12 14 22 0 9-6 16-12 19l1 3h-6z" fill="#a9521f"/><path d="M15 33h34c.6 3 .8 6 .6 9H14.4c-.2-3 0-6 .6-9z" fill="#2a1f1a"/><g fill="#e08a4a"><circle cx="20" cy="37.5" r="1.6"/><circle cx="26" cy="37.5" r="1.6"/><circle cx="32" cy="37.5" r="1.6"/><circle cx="38" cy="37.5" r="1.6"/><circle cx="44" cy="37.5" r="1.6"/></g></svg>`,
+mask:`<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 14 4 10l2 9z" fill="#c62f2a"/><path d="M52 14l8-4-2 9z" fill="#c62f2a"/><path d="M12 12C24 8 40 8 52 12C54 32 48 50 32 56C16 50 10 32 12 12Z" fill="#f4ece0"/><path d="M32 9C40 9 46 10 52 12C54 32 48 50 32 56Z" fill="#ddd0bf"/><ellipse cx="24" cy="26" rx="5" ry="3.5" fill="#2a1f1a"/><ellipse cx="40" cy="26" rx="5" ry="3.5" fill="#2a1f1a"/><path d="M20 19c3-2 6-2 8 0M36 19c2-2 5-2 8 0" stroke="#2a1f1a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M21 37c6 8 16 8 22 0-6 3-16 3-22 0z" fill="#2a1f1a"/></svg>`,
+bolt:`<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M2 58 28 22 38 34 45 27 62 58z" fill="#8f9aa3"/><path d="M28 22 38 34 45 27 62 58H38z" fill="#76828c"/><path d="M28 22l-7 10 4-2 3 3 3-3 3 2z" fill="#fff"/><g fill="#e9eef2"><circle cx="16" cy="16" r="6"/><circle cx="24" cy="12" r="7"/><circle cx="32" cy="15" r="5"/><rect x="10" y="15" width="26" height="6" rx="3"/></g><path d="M46 4 38 20h6l-5 14 14-19h-7l5-11z" fill="#f2b33d"/></svg>`,
+house:`<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58" rx="26" ry="3.5" fill="#000" opacity=".12"/><path d="M11 28h42v29H11z" fill="#f3d9a4"/><path d="M38 28h15v29H38z" fill="#dfbd83"/><path d="M5 31 32 12l27 19z" fill="#c4502f"/><path d="M32 12l27 19H32z" fill="#a23e24"/><path d="M15 34h4v23h-4zM45 34h4v23h-4z" fill="#fff8ea"/><path d="M27 57V45a5 5 0 0 1 10 0v12z" fill="#5a3a2a"/></svg>`,
+arch:`<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="59" rx="28" ry="3" fill="#000" opacity=".12"/><path d="M3 17h58v4H3z" fill="#4f9fd0"/><path d="M3 21h58v7H3z" fill="#c99f66"/><path d="M4 28H60V58H55V38A6 6 0 0 0 43 38V58H38V38A6 6 0 0 0 26 38V58H21V38A6 6 0 0 0 9 38V58H4Z" fill="#e7c48e"/><path d="M4 33h56M4 46h5M21 46h5M38 46h5M55 46h5" stroke="#c99f66" stroke-width="1.5"/></svg>`,
+helmet:`<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="59" rx="22" ry="3" fill="#000" opacity=".12"/><path d="M18 18c0-13 28-13 28 0z" fill="#c62f2a"/><path d="M23 16v-6M28 15v-8M33 15v-8M38 15v-8M42 16v-5" stroke="#9e221e" stroke-width="1.6" stroke-linecap="round"/><rect x="30" y="16" width="4" height="5" fill="#d7a63b"/><path d="M12 41a20 20 0 0 1 40 0z" fill="#bcc5cc"/><path d="M32 21a20 20 0 0 1 20 20H32z" fill="#97a3ac"/><rect x="9" y="40" width="46" height="5" rx="2" fill="#d7a63b"/><path d="M17 45h10v12l-5 3-5-4z" fill="#bcc5cc"/><path d="M45 45h10l-2 9h-8z" fill="#97a3ac"/></svg>`,
+volcano:`<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><g fill="#b8afa6"><circle cx="27" cy="15" r="6"/><circle cx="35" cy="10" r="7"/><circle cx="44" cy="14" r="5"/></g><path d="M3 58 24 24h16l21 34z" fill="#8a5a3c"/><path d="M33 24h7l21 34H40z" fill="#6c442f"/><path d="M24 24h16l-3 5-3-2-2 9-2-7-3 3z" fill="#f2702a"/><path d="M29 34l-3 9h2l-4 9" stroke="#f2702a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M6 58h52" stroke="#000" stroke-opacity=".12" stroke-width="3"/></svg>`,
+temple:`<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 23 32 9l26 14z" fill="#f4ece0"/><path d="M32 9l26 14H32z" fill="#d9ccba"/><rect x="7" y="23" width="50" height="5" fill="#e6dac8"/><g fill="#f6efe4"><rect x="11" y="28" width="6" height="23"/><rect x="23" y="28" width="6" height="23"/><rect x="35" y="28" width="6" height="23"/><rect x="47" y="28" width="6" height="23"/></g><g fill="#d9ccba"><rect x="15" y="28" width="2" height="23"/><rect x="27" y="28" width="2" height="23"/><rect x="39" y="28" width="2" height="23"/><rect x="51" y="28" width="2" height="23"/></g><rect x="6" y="51" width="52" height="4" fill="#d3c4b0"/><rect x="3" y="55" width="58" height="4" fill="#c2b29c"/></svg>`,
+tab:`<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58" rx="24" ry="3" fill="#000" opacity=".12"/><rect x="7" y="11" width="50" height="42" rx="6" fill="#a8743f"/><rect x="12" y="16" width="40" height="32" rx="3" fill="#3d2b1f"/><text x="32" y="39" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="700" font-size="17" fill="#f2b33d">XII</text></svg>`,
+laurel
+};
+
+/* helpers voor kaartjes */
+const steps=a=>`<div class="steps">${a.map(s=>`<span>${s}</span>`).join('<i>→</i>')}</div>`;
+const ul=a=>`<ul>${a.map(s=>`<li>${s}</li>`).join('')}</ul>`;
+const cols=a=>`<div class="two">${a.map(c=>`<div><h3>${c[0]}</h3>${ul(c[1])}</div>`).join('')}</div>`;
+const groups=a=>`<div class="two">${a.map(g=>`<div><h3>${g[0]}</h3><p>${g[1]?YES:NO} ${g[1]?'vrij':'niet vrij'} &nbsp; ${g[2]?YES:NO} ${g[2]?'mag stemmen':'mag niet stemmen'}</p><p><b>Mag:</b> ${g[3]}</p><p><b>Moet:</b> ${g[4]}</p></div>`).join('')}</div>`;
+const groupsSay=a=>a.map(g=>`${g[0]}: ${g[1]?'vrij':'niet vrij'}, ${g[2]?'mag stemmen':'mag niet stemmen'}. Mag: ${g[3]}. Moet: ${g[4]}.`).join(' ');
+const GRP_G=[['Man (burger)',1,1,'stemmen in de volksvergadering, land bezitten','in het leger vechten, belasting betalen'],['Vrouw',1,0,'naar feesten voor de goden gaan','thuis zorgen voor het huishouden en de kinderen'],['Vreemdeling',1,0,'in de stad wonen en handel drijven','extra belasting betalen, mee in het leger'],['Slaafgemaakte',0,0,'bijna niets zelf beslissen','werken voor de eigenaar, zonder loon']];
+const GRP_R=[['Romeinse burger (man)',1,1,'stemmen, eigen land en spullen hebben, naar de rechtbank stappen','in het leger dienen, belasting betalen'],['Vrouw (burger)',1,0,'eigen spullen hebben, naar de badhuizen en feesten gaan','zorgen voor het huishouden en de kinderen'],['Vreemdeling',1,0,'werken en handel drijven','belasting betalen'],['Slaafgemaakte',0,0,'bijna niets zelf beslissen','werken voor de eigenaar, zonder loon']];
+
+/* ---------- Leerstof: de oude Grieken ---------- */
+const G=[
+{id:'g3',nr:'Les 3',title:'Leven in een stadstaat',pages:'blz. 7-11',icon:'acro',gr:1,
+cards:[
+{h:`Een land van bergen en zee`,t:`<b>Griekenland</b> ligt in het zuiden van Europa. Er zijn veel bergen en eilanden, en de zee is nooit ver weg. Steden ontstonden op plekken met:`,x:ul([`<b>water</b>: een bron, een rivier of de zee`,`<b>voedsel</b>: goede grond om te boeren, of vis uit de zee`,`<b>veiligheid</b>: bijvoorbeeld een heuvel waar je je kunt verdedigen`]),w:`Op de heuvel van Athene ligt de Akropolis. Daar konden mensen schuilen als er gevaar was.`},
+{h:`Wat is een stadstaat?`,t:`Een <b>stadstaat</b> is een stad met het land eromheen. Elke stadstaat had zijn <b>eigen bestuur</b>, eigen wetten, eigen leger en eigen geld. Het oude Griekenland was dus geen één land, maar bestond uit heel veel kleine stadstaten. De bekendste zijn <b>Athene</b> en <b>Sparta</b>.`,w:`Het Griekse woord voor stadstaat is "polis". Daar komen onze woorden politiek en politie van!`},
+{h:`Athene en Sparta`,t:`Athene en Sparta waren allebei stadstaten, maar ze waren heel verschillend.`,x:cols([['Athene',['ligt dicht bij de zee','stad van handel, kunst en kennis','later een democratie']],['Sparta',['ligt in het binnenland','alles draait om het leger','bestuurd door twee koningen en een raad van oude mannen']]]),w:`In Sparta moesten ook meisjes veel sporten, zodat ze sterk werden.`},
+{h:`Wie bestuurt Athene?`,t:`Eerst had Athene een <b>koning</b>. Daarna hadden enkele <b>rijke families</b> de macht. Gewone mensen en arme boeren hadden niets te zeggen. Wie zijn schulden niet kon betalen, werd zelfs slaafgemaakt. Daardoor was er veel ruzie in de stad.`},
+{h:`Solon, de wijze wetgever`,t:`Ongeveer 2600 jaar geleden kreeg <b>Solon</b> de opdracht om nieuwe <b>wetten</b> te maken voor Athene. Zo zorgde hij ervoor dat <b>meer mensen inspraak</b> kregen:`,x:ul([`Niemand mocht nog slaafgemaakt worden omdat hij schulden had.`,`Niet je familie, maar je rijkdom bepaalde wat je mocht doen.`,`Alle burgers, ook arme, mochten naar de <b>volksvergadering</b>.`,`Elke burger kon naar de rechtbank stappen.`]),w:`De wetten van Solon waren een eerste stap op weg naar democratie.`},
+{h:`Democratie: het volk bestuurt`,t:`<b>Democratie</b> is een Grieks woord. "Demos" betekent volk en "kratos" betekent macht. Democratie betekent dus: <b>het volk bestuurt</b>. In Athene kwamen de burgers samen in de <b>volksvergadering</b>. Ze stemden met hun hand over wetten en over oorlog. Maar let op: alleen <b>mannen die burger waren</b> mochten stemmen. Vrouwen, slaafgemaakten en vreemdelingen niet.`,x:steps(['Koning','Rijke families','Wetten van Solon','Democratie']),w:`Bij ons mogen nu mannen én vrouwen stemmen, bijvoorbeeld bij de gemeenteraadsverkiezingen. Ook dat is democratie!`}
+],
+qs:[
+{t:'mc',q:`Waarom ontstonden de Griekse steden op die plekken?`,a:[`Er was water, voedsel en veiligheid`,`Er lag veel sneeuw`,`Er woonde nog niemand`,`Er lag goud op straat`],e:`Steden ontstonden waar er water was, waar je voedsel kon vinden en waar het veilig was.`},
+{t:'mc',q:`Wat is een stadstaat?`,a:[`Een stad met het land eromheen, met een eigen bestuur`,`Een heel groot land met één koning`,`Een dorp zonder huizen`,`Een tempel voor de goden`],e:`Elke stadstaat had zijn eigen bestuur, wetten, leger en geld.`},
+{t:'tf',q:`Het oude Griekenland was één land met één koning.`,v:false,e:`Griekenland bestond uit veel stadstaten, elk met hun eigen bestuur.`},
+{t:'mc',q:`In welke stadstaat draaide alles om het leger?`,a:[`Sparta`,`Athene`,`Rome`,`Olympia`],e:`In Sparta werden jongens vanaf jonge leeftijd opgeleid tot sterke soldaten.`},
+{t:'mc',q:`Welke stadstaat lag dicht bij de zee en werd later een democratie?`,a:[`Athene`,`Sparta`,`Carthago`,`Pompeï`],e:`Athene was een stad van handel, kunst en kennis, en werd een democratie.`},
+{t:'mc',q:`Wat betekent democratie?`,a:[`Het volk bestuurt`,`De koning bestuurt`,`De soldaten besturen`,`De goden besturen`],e:`Demos is volk en kratos is macht: het volk bestuurt.`},
+{t:'mc',q:`Wie was Solon?`,a:[`Een wijze man die nieuwe wetten maakte voor Athene`,`De koning van Sparta`,`Een Romeinse keizer`,`Een Griekse god`],e:`Solon maakte nieuwe wetten, zodat meer mensen in Athene inspraak kregen.`},
+{t:'mc',q:`Hoe zorgden de wetten van Solon voor meer inspraak?`,a:[`Ook arme burgers mochten naar de volksvergadering`,`Alleen de koning mocht nog beslissen`,`Vrouwen werden de baas van de stad`,`Niemand mocht nog stemmen`],e:`Dankzij Solon mochten alle burgers, ook de arme, naar de volksvergadering.`},
+{t:'mc',q:`Wie mocht stemmen in de democratie van Athene?`,a:[`Mannen die burger waren`,`Iedereen, ook kinderen`,`Alleen vrouwen`,`Slaafgemaakten`],e:`Alleen mannen die burger waren, mochten stemmen. Vrouwen, slaafgemaakten en vreemdelingen niet.`},
+{t:'order',q:`Hoe kwam Athene tot democratie? Zet in de juiste volgorde.`,items:[`Athene heeft een koning`,`Rijke families hebben de macht`,`Solon maakt nieuwe wetten`,`Het volk bestuurt: democratie`],e:`Van koning naar rijke families, dan de wetten van Solon en uiteindelijk democratie.`},
+{t:'match',q:`Koppel het woord aan de juiste uitleg.`,pairs:[[`Athene`,`stad van handel en democratie`],[`Sparta`,`stad van strenge soldaten`],[`Solon`,`maakte nieuwe wetten`],[`polis`,`Grieks woord voor stadstaat`]],e:`Athene, Sparta, Solon en polis: die woorden ken je nu!`}
+]},
+{id:'g7',nr:'Les 7',title:'Het dagelijks leven van de oude Grieken',pages:'blz. 16-19',icon:'amph',gr:1,
+cards:[
+{h:`Wie had welke rechten?`,t:`In het oude Griekenland had niet iedereen dezelfde rechten. Kijk maar naar deze vier groepen:`,x:groups(GRP_G),sx:groupsSay(GRP_G),w:`Een vreemdeling mocht in Athene geen land of huis kopen, ook al woonde hij er al heel lang.`},
+{h:`Een jongen in Athene`,t:`Jongens gingen vanaf ongeveer 7 jaar naar <b>school</b>. Ze leerden lezen, schrijven en rekenen, maar ook muziek, gedichten en <b>sport</b>. Een slaafgemaakte bracht hen naar school en paste op hen. Als ze ouder waren, leerden ze vechten als soldaat. Later werden ze <b>burger</b> en mochten ze stemmen.`,w:`Die begeleider heette een "paidagogos". Daar komt ons woord pedagoog van.`},
+{h:`Een meisje in Athene`,t:`Meisjes gingen meestal <b>niet naar school</b>. Ze bleven thuis bij hun moeder en leerden weven, koken en het <b>huishouden</b> doen. Ze trouwden al heel jong, rond 14 jaar, met een man die hun vader koos.`,x:cols([['Jongen',['gaat naar school','doet aan sport','wordt soldaat','mag later stemmen']],['Meisje',['blijft thuis','leert het huishouden','trouwt heel jong','mag nooit stemmen']]]),w:`In Sparta was het anders: daar deden meisjes ook aan sport, zoals lopen en worstelen.`},
+{h:`Het Griekse alfabet`,t:`De oude Grieken hadden hun <b>eigen schrift</b>: het <b>Griekse alfabet</b>. Zo zien enkele letters eruit:`,x:`<div class="nums gk">${[['Α α','alfa'],['Β β','bèta'],['Γ γ','gamma'],['Δ δ','delta'],['Π π','pi'],['Ω ω','omega']].map(r=>`<div><b>${r[0]}</b>${r[1]}</div>`).join('')}</div>`,sx:`alfa, bèta, gamma, delta, pi en omega.`,w:`Ons woord alfabet komt van de eerste twee Griekse letters: alfa en bèta!`},
+{h:`Handel over zee`,t:`Griekenland heeft veel bergen en weinig goede grond. Daarom hadden de Grieken <b>niet genoeg graan</b>. Met hun schepen dreven ze veel <b>handel</b> met andere nederzettingen rond de zee.`,x:cols([['Dit verkochten ze',['olijfolie','wijn','mooie beschilderde potten en vazen']],['Dit kochten ze',['graan','hout','metalen']]]),w:`Op de munten van Athene stond een uil, het dier van de godin Athena.`}
+],
+qs:[
+{t:'mc',q:`Welke groep had in het oude Griekenland de meeste rechten?`,a:[`Mannen die burger waren`,`Vrouwen`,`Vreemdelingen`,`Slaafgemaakten`],e:`Mannen die burger waren, mochten stemmen en land bezitten. Ze moesten wel in het leger vechten.`},
+{t:'tf',q:`Vreemdelingen in Athene mochten handel drijven, maar niet stemmen.`,v:true,e:`Vreemdelingen waren vrij en dreven handel, maar mochten niet stemmen en geen land kopen.`},
+{t:'mc',q:`Wat moesten vrouwen in Athene vooral doen?`,a:[`Thuis zorgen voor het huishouden en de kinderen`,`De stad besturen`,`Vechten in het leger`,`Stemmen in de volksvergadering`],e:`Vrouwen bleven meestal thuis en zorgden voor het huishouden en de kinderen.`},
+{t:'tf',q:`Slaafgemaakten in het oude Griekenland waren vrij en mochten stemmen.`,v:false,e:`Slaafgemaakten waren niet vrij. Ze moesten werken voor hun eigenaar.`},
+{t:'mc',q:`Wat is een verschil tussen een jongen en een meisje in Athene?`,a:[`Jongens gingen naar school, meisjes bleven thuis`,`Meisjes gingen naar school, jongens bleven thuis`,`Er was geen enkel verschil`,`Alleen meisjes werden soldaat`],e:`Jongens leerden op school lezen, schrijven, muziek en sport. Meisjes leerden thuis het huishouden.`},
+{t:'mc',q:`Hoe heet het schrift van de oude Grieken?`,a:[`Het Griekse alfabet`,`Romeinse cijfers`,`Hiërogliefen`,`Spijkerschrift`],e:`De Grieken hadden hun eigen schrift: het Griekse alfabet.`},
+{t:'mc',q:`Van welke twee Griekse letters komt het woord alfabet?`,a:[`alfa en bèta`,`alfa en omega`,`gamma en delta`,`pi en bèta`],e:`Alfa en bèta zijn de eerste twee letters: alfa + bèta = alfabet.`},
+{t:'mc',q:`Waarom dreven de Grieken veel handel?`,a:[`Ze hadden te weinig goede grond om genoeg graan te kweken`,`Ze hadden te veel geld`,`Ze moesten van de Romeinen`,`Ze hielden niet van thuis`],e:`Griekenland heeft veel bergen. Daarom moesten ze graan kopen bij andere volkeren.`},
+{t:'mc',q:`Wat verkochten de Grieken aan andere volkeren?`,a:[`Olijfolie, wijn en beschilderde potten`,`Chocolade en koffie`,`Graan en hout`,`Fietsen en auto's`],e:`Ze verkochten olijfolie, wijn en mooie potten. Graan en hout kochten ze juist.`},
+{t:'match',q:`Koppel de groep aan wat bij haar past.`,pairs:[[`man (burger)`,`mag stemmen`],[`vrouw`,`zorgt voor het huis`],[`vreemdeling`,`drijft handel, mag niet stemmen`],[`slaafgemaakte`,`is niet vrij`]],e:`Elke groep had andere rechten en plichten.`}
+]},
+{id:'g10',nr:'Les 10',title:'Hoe de oude Grieken bij ons nog verder leven',pages:'blz. 24-26',icon:'mask',gr:1,
+cards:[
+{h:`Filosofie: nadenken over grote vragen`,t:`<b>Filosofie</b> betekent "liefde voor wijsheid". Griekse denkers zoals <b>Socrates</b>, <b>Plato</b> en <b>Aristoteles</b> stelden grote vragen: Wat is goed? Wat is waar? Hoe werkt de wereld? Ze zochten antwoorden door na te denken en met elkaar te praten.`,w:`Socrates gaf nooit zomaar een antwoord. Hij stelde altijd nieuwe vragen, zodat mensen zelf gingen nadenken. Dat doen we vandaag nog in de les!`},
+{h:`Wetenschap en wiskunde`,t:`De Grieken keken heel goed naar de natuur en zochten uitleg zonder goden. Dat is <b>wetenschap</b>. <b>Pythagoras</b> en andere wiskundigen bedachten regels over getallen en driehoeken die we op school nog leren. <b>Archimedes</b> ontdekte waarom dingen drijven en hoe je met een hefboom zware dingen optilt.`,w:`Archimedes zou in bad "Eureka!" geroepen hebben. Dat betekent: "Ik heb het gevonden!"`},
+{h:`Geneeskunde`,t:`Vroeger dachten veel mensen dat ziek zijn een straf van de goden was. De Griekse arts <b>Hippocrates</b> zei: ziekte heeft een oorzaak in het lichaam of in de omgeving. Hij onderzocht zieken goed en schreef op wat hij zag. Zo werken dokters vandaag nog.`,w:`Veel dokters leggen nog altijd een belofte af die naar Hippocrates genoemd is: de eed van Hippocrates.`},
+{h:`Het Griekse theater`,t:`De Grieken bouwden <b>openluchttheaters</b> tegen een heuvel, in de vorm van een halve cirkel. Zo kon iedereen goed zien en horen. Acteurs droegen grote <b>maskers</b>, zodat je van ver zag wie ze speelden. Er waren grappige stukken (komedies) en droevige stukken (tragedies).`,x:cols([['Grieks theater',['buiten, tegen een heuvel','acteurs dragen maskers','alleen mannen spelen, ook de vrouwenrollen','een koor zingt en vertelt']],['Ons theater',['meestal binnen','meestal geen maskers','vrouwen én mannen spelen','licht, geluid en decor']]]),w:`Het woord theater is Grieks. Het betekent: plaats om te kijken.`},
+{h:`De Olympische Spelen`,t:`Ongeveer 2800 jaar geleden werden in <b>Olympia</b>, in Griekenland, de eerste <b>Olympische Spelen</b> gehouden, ter ere van de oppergod Zeus. Om de <b>vier jaar</b> kwamen sporters uit alle Griekse stadstaten. Ze liepen, sprongen, worstelden en reden met strijdwagens. Tijdens de spelen moest er vrede zijn. Alleen mannen mochten meedoen. De winnaar kreeg een <b>krans van olijftakken</b>.`,w:`In 1896 begonnen de Olympische Spelen opnieuw, in Athene. Daarom noemen we ze een Griekse uitvinding.`}
+],
+qs:[
+{t:'mc',q:`Wat betekent filosofie?`,a:[`Liefde voor wijsheid`,`Liefde voor sport`,`Schrik voor de goden`,`De kunst van het koken`],e:`Filosofen dachten na over grote vragen, zoals: wat is goed en wat is waar?`},
+{t:'mc',q:`Welke Griekse denker stelde altijd nieuwe vragen, zodat mensen zelf gingen nadenken?`,a:[`Socrates`,`Zeus`,`Hannibal`,`Augustus`],e:`Socrates was een filosoof. Hij liet mensen zelf nadenken door vragen te stellen.`},
+{t:'mc',q:`Welke Griekse arts zei dat ziekte geen straf van de goden is?`,a:[`Hippocrates`,`Socrates`,`Solon`,`Poseidon`],e:`Hippocrates zocht de oorzaak van ziekte in het lichaam of de omgeving.`},
+{t:'mc',q:`Wie ontdekte waarom dingen drijven?`,a:[`Archimedes`,`Hippocrates`,`Solon`,`Hera`],e:`Archimedes ontdekte waarom dingen drijven en hoe een hefboom werkt.`},
+{t:'mc',q:`Waar werden de eerste Olympische Spelen gehouden?`,a:[`In Olympia, in Griekenland`,`In Rome`,`In Brussel`,`In Carthago`],e:`De eerste Olympische Spelen waren in Olympia, ter ere van Zeus.`},
+{t:'mc',q:`Wat kreeg een winnaar van de Olympische Spelen in het oude Griekenland?`,a:[`Een krans van olijftakken`,`Een gouden medaille`,`Een auto`,`Een beker limonade`],e:`De winnaar kreeg een krans van olijftakken. Dat was een grote eer.`},
+{t:'tf',q:`In het Griekse theater droegen de acteurs maskers.`,v:true,e:`Met grote maskers zag je van ver wie een acteur speelde.`},
+{t:'mc',q:`Wat is een verschil tussen het Griekse theater en ons theater?`,a:[`Bij de Grieken speelden alleen mannen, ook de vrouwenrollen`,`Bij de Grieken was het theater altijd binnen`,`Bij de Grieken was er geen publiek`,`Bij de Grieken speelden alleen kinderen`],e:`In Griekenland speelden alleen mannen, buiten, met maskers.`},
+{t:'match',q:`Koppel het Griekse idee aan wat we er nu nog mee doen.`,pairs:[[`democratie`,`we kiezen wie ons bestuurt`],[`wiskunde`,`rekenen met getallen en driehoeken`],[`geneeskunde`,`dokters onderzoeken zieken`],[`Olympische Spelen`,`sportfeest om de vier jaar`]],e:`Al die Griekse ideeën leven vandaag nog verder.`},
+{t:'mc',q:`Welk van deze dingen is GEEN idee van de oude Grieken?`,a:[`De computer`,`Democratie`,`De Olympische Spelen`,`Theater`],e:`De computer bestond nog lang niet. Democratie, de Olympische Spelen en theater komen wel van de Grieken.`}
+]},
+{id:'g12',nr:'Les 12',title:'Griekse kunst en cultuur',pages:'blz. 28-29',icon:'bolt',gr:1,
+cards:[
+{h:`Goden op de Olympos`,t:`De oude Grieken geloofden in <b>veel goden</b>. Volgens hen woonden de belangrijkste goden op de berg <b>Olympos</b>, de hoogste berg van Griekenland.`,x:ul([`<b>Zeus</b>: de oppergod, met de bliksem`,`<b>Hera</b>: de vrouw van Zeus`,`<b>Poseidon</b>: de god van de zee`,`<b>Athena</b>: de godin van de wijsheid`,`<b>Apollo</b>: de god van de muziek en het licht`,`<b>Aphrodite</b>: de godin van de liefde`]),w:`De Romeinen namen veel Griekse goden over, maar gaven hen een andere naam. Zeus werd Jupiter.`},
+{h:`Tempels voor de goden`,t:`De Grieken wilden hun goden eren en tevreden houden. Daarom bouwden ze <b>tempels</b>: een huis voor een god. Binnen stond een groot beeld van de god. Buiten, bij het altaar, brachten mensen <b>offers</b> en baden ze. De bekendste tempel is het <b>Parthenon</b> op de Akropolis in Athene, voor de godin Athena.`,w:`Griekse tempels hebben rijen zuilen. Ook bij ons hebben grote gebouwen nog zulke zuilen, zoals het Justitiepaleis in Brussel.`},
+{h:`Verhalen over goden en helden`,t:`Het geloof in goden leidde ook tot heel veel <b>verhalen</b> over goden en <b>helden</b>. <b>Herakles</b> was supersterk en moest twaalf zware opdrachten uitvoeren. <b>Odysseus</b> was een slimme held die tien jaar over zee zwierf voor hij weer thuiskwam.`,w:`Het verhaal van het Trojaanse paard komt ook uit die verhalen: soldaten verstopten zich in een groot houten paard.`},
+{h:`Geschreven en ongeschreven bronnen`,t:`Alles wat ons iets vertelt over vroeger, is een <b>bron</b>. Een <b>geschreven bron</b> heeft tekst. Een <b>ongeschreven bron</b> heeft geen tekst.`,x:cols([['Geschreven bronnen',['boeken met verhalen, zoals over Odysseus','wetten die in steen gekrast zijn','brieven']],['Ongeschreven bronnen',['tempels, zoals het Parthenon','beelden van goden','beschilderde vazen','gereedschap en speelgoed']]])},
+{h:`Archeologen en historici`,t:`Twee soorten onderzoekers vertellen ons hoe mensen vroeger leefden.`,x:cols([['Archeoloog',['graaft voorwerpen en gebouwen op','onderzoekt vooral ongeschreven bronnen']],['Historicus',['leest en vergelijkt oude teksten','onderzoekt vooral geschreven bronnen','zet alles samen tot een verhaal']]]),w:`Archeologen werken heel voorzichtig, soms met een penseeltje, zodat er niets breekt.`}
+],
+qs:[
+{t:'mc',q:`Waar woonden de Griekse goden volgens de oude Grieken?`,a:[`Op de berg Olympos`,`Onder de zee`,`In Rome`,`Op de maan`],e:`De belangrijkste goden woonden volgens de Grieken op de berg Olympos.`},
+{t:'mc',q:`Wie was de oppergod van de Grieken?`,a:[`Zeus`,`Apollo`,`Poseidon`,`Hermes`],e:`Zeus was de oppergod. Zijn wapen was de bliksem.`},
+{t:'mc',q:`Waarom bouwden de Grieken tempels?`,a:[`Om hun goden te eren: een tempel is een huis voor een god`,`Om er zelf in te wonen`,`Om er te sporten`,`Om er graan te bewaren`],e:`In een tempel stond een beeld van de god. Bij het altaar brachten mensen offers.`},
+{t:'tf',q:`Herakles en Odysseus zijn helden uit Griekse verhalen.`,v:true,e:`Herakles was supersterk en Odysseus was heel slim.`},
+{t:'mc',q:`Welke bron is een GESCHREVEN bron?`,a:[`Een oud boek met verhalen`,`Een beeld van Zeus`,`Een beschilderde vaas`,`Een tempel`],e:`Een geschreven bron heeft tekst, zoals een boek.`},
+{t:'mc',q:`Welke bron is een ONGESCHREVEN bron?`,a:[`Een tempel`,`Een brief`,`Een boek`,`Een wet in steen gekrast`],e:`Een ongeschreven bron heeft geen tekst, zoals een tempel of een beeld.`},
+{t:'mc',q:`Wat doet een archeoloog?`,a:[`Voorwerpen en gebouwen van vroeger opgraven en onderzoeken`,`Nieuwe wetten maken`,`Zieke mensen genezen`,`Tempels bouwen voor de goden`],e:`Een archeoloog graaft voorzichtig dingen uit het verleden op.`},
+{t:'mc',q:`Wat doet een historicus?`,a:[`Het verleden onderzoeken, vooral met oude teksten`,`Vulkanen onderzoeken`,`Huizen bouwen`,`Toneel spelen`],e:`Een historicus leest en vergelijkt oude teksten en zet alles samen tot een verhaal.`},
+{t:'match',q:`Koppel de Griekse god aan wat bij hem of haar past.`,pairs:[[`Zeus`,`oppergod met de bliksem`],[`Poseidon`,`god van de zee`],[`Athena`,`godin van de wijsheid`],[`Hera`,`vrouw van Zeus`]],e:`Zo ken je al vier goden van de Olympos!`}
+]}
+];
+
+/* ---------- Leerstof: de Romeinen ---------- */
+const L=[
+{id:'l15',nr:'Les 15',title:'Welkom bij de Romeinen',pages:'blz. 31-34',icon:'house',
+cards:[
+{h:`Van stadje tot wereldrijk`,t:`Lang geleden was <b>Rome</b> een klein stadje in <b>Italië</b>, aan de rivier de Tiber. Net als Athene en Sparta was het een <b>stadstaat</b>. Rome veroverde steeds meer land. Zo werd het een <b>wereldrijk</b>: een reusachtig rijk rond de Middellandse Zee.`,x:steps(['Klein stadje','Heel Italië','Wereldrijk']),w:`Volgens een oude legende stichtten de tweelingbroers Romulus en Remus de stad Rome. Een wolvin zou hen als baby gered hebben.`},
+{h:`Wonen in een domus`,t:`Rijke families woonden in een groot huis: een <b>domus</b>. In het midden was een open ruimte, het <b>atrium</b>. Door een gat in het dak viel regenwater in een bassin. Achteraan lag vaak een tuin met zuilen. Op het platteland hadden rijke mensen een <b>villa</b>.`,w:`De vloeren waren versierd met mozaïeken: prenten gemaakt van duizenden kleine steentjes.`},
+{h:`Wonen in een insula`,t:`De meeste mensen in de stad waren niet rijk. Zij woonden in een <b>insula</b>: een hoog gebouw met veel kleine appartementen, zoals een flatgebouw. Er was meestal geen keuken en geen toilet. Water haalden ze aan een fontein op straat.`,x:cols([['Rijke Romein',['groot huis: domus of villa','atrium en tuin','mozaïeken op de vloer']],['Arme Romein',['klein appartement in een insula','geen keuken, geen toilet','water halen op straat']]]),w:`Brand was een groot gevaar in een insula. Wie bovenaan woonde, was meestal het armst en kon het moeilijkst vluchten.`},
+{h:`Een kind in Rome`,t:`De vader was de baas van het gezin. Jongens droegen een <b>bulla</b>: een hangertje om de hals dat hen moest beschermen. Kinderen van rijke ouders gingen vanaf ongeveer 7 jaar naar <b>school</b>. Ze schreven met een stift op een <b>plankje met was</b>. Arme kinderen moesten vaak werken.`,x:cols([['Romeinse jongen',['draagt een bulla','leert lang op school','wordt later burger en mag stemmen']],['Romeins meisje',['leert thuis het huishouden','trouwt al heel jong','mag later niet stemmen']]]),w:`Romeinse kinderen speelden met poppen, een tol, een hoepel en knikkers. Hun knikkers waren vaak noten!`}
+],
+qs:[
+{t:'mc',q:`Waar ligt de stad Rome?`,a:[`In Italië`,`In Griekenland`,`In België`,`In Egypte`],e:`Rome ligt in Italië, aan de rivier de Tiber.`},
+{t:'mc',q:`Rome begon als een klein stadje. Wat werd het later?`,a:[`Een wereldrijk`,`Een klein dorp`,`Een eiland`,`Een woestijn`],e:`Rome veroverde steeds meer land en werd een wereldrijk rond de Middellandse Zee.`},
+{t:'mc',q:`Hoe heette het grote huis van een rijke Romeinse familie in de stad?`,a:[`Een domus`,`Een insula`,`Een tempel`,`Een tent`],e:`Rijke families woonden in een domus, met een atrium in het midden.`},
+{t:'tf',q:`Arme Romeinen woonden vaak in een insula: een hoog gebouw met veel kleine appartementen.`,v:true,e:`Een insula was een soort flatgebouw. Er was meestal geen keuken en geen toilet.`},
+{t:'mc',q:`Wat is een verschil tussen een rijke en een arme Romein?`,a:[`De rijke woonde in een domus, de arme in een insula`,`De arme woonde in een villa, de rijke in een tent`,`Er was geen verschil`,`Arme Romeinen hadden een tuin met zuilen`],e:`Rijke Romeinen hadden een groot huis met atrium. Arme Romeinen woonden in een klein appartement.`},
+{t:'mc',q:`Wat is een bulla?`,a:[`Een hangertje dat jongens droegen om beschermd te zijn`,`Een Romeins brood`,`Een Romeinse munt`,`Een soort sandaal`],e:`Jongens droegen een bulla om hun hals. Het moest hen beschermen tegen ongeluk.`},
+{t:'mc',q:`Wat is een verschil tussen een Romeinse jongen en een Romeins meisje?`,a:[`Jongens leerden langer op school, meisjes trouwden al heel jong`,`Alleen meisjes droegen een bulla`,`Alleen meisjes gingen in het leger`,`Er was geen enkel verschil`],e:`Meisjes leerden thuis het huishouden en trouwden jong. Jongens leerden langer en werden later burger.`},
+{t:'mc',q:`Waarop schreven Romeinse schoolkinderen?`,a:[`Op een plankje met was`,`In een schrift met een balpen`,`Op een tablet met een scherm`,`Op een krijtbord`],e:`Ze krasten letters in een laagje was met een stift. Daarna konden ze de was weer glad maken.`},
+{t:'tf',q:`Alle Romeinse kinderen gingen naar school.`,v:false,e:`Alleen kinderen van ouders die het konden betalen, gingen naar school. Arme kinderen moesten vaak al werken.`},
+{t:'match',q:`Koppel het woord aan de juiste uitleg.`,pairs:[[`domus`,`huis van een rijke familie`],[`insula`,`flatgebouw voor arme mensen`],[`atrium`,`open ruimte in het huis`],[`bulla`,`hangertje voor jongens`]],e:`Domus, insula, atrium en bulla: nu ken je vier Latijnse woorden!`}
+]},
+{id:'l18',nr:'Les 18',title:'Leven in het Romeinse Rijk',pages:'blz. 39-42',icon:'arch',
+cards:[
+{h:`Rechten en plichten`,t:`In het Romeinse Rijk was niet iedereen gelijk. Elke groep had andere <b>rechten</b> (wat je mag) en <b>plichten</b> (wat je moet):`,x:groups(GRP_R),sx:groupsSay(GRP_R),w:`Een slaafgemaakte kon soms vrijgelaten worden. Die persoon noemde je dan een vrijgelatene.`},
+{h:`Wie was Cornelia Africana?`,t:`Cornelia leefde meer dan 2000 jaar geleden in Rome. Haar vader was de generaal die Hannibal versloeg. Ze trouwde en kreeg veel kinderen. Twee van haar zonen werden later belangrijke mannen in de politiek van Rome.`,w:`Een rijke vrouw toonde ooit trots haar juwelen aan Cornelia. Cornelia wees naar haar kinderen en zei: "Dit zijn mijn juwelen."`},
+{h:`Waarom was Cornelia bijzonder?`,t:`Cornelia deed dingen die toen heel uitzonderlijk waren voor een vrouw:`,x:ul([`Ze was heel <b>slim</b> en goed opgeleid. Ze kende Grieks en schreef mooie brieven.`,`Toen haar man stierf, voedde ze haar kinderen <b>alleen</b> op.`,`Ze wilde zelfs niet trouwen met een <b>koning van Egypte</b>.`,`Ze kreeg een <b>standbeeld</b> in Rome. Dat gebeurde bijna nooit voor een vrouw.`])},
+{h:`Het werk van slaafgemaakten`,t:`Heel veel mensen werden slaafgemaakt. Vaak waren het gevangenen uit veroverde gebieden. Ze moesten werken <b>zonder loon</b>: op het land, in mijnen, in huizen en bij het bouwen van wegen en gebouwen. Omdat zij zoveel werk deden voor niets, werd het Romeinse Rijk <b>groter, rijker en sterker</b>.`,w:`We zeggen "slaafgemaakten": het waren gewone mensen die door anderen tot slaaf gemaakt werden.`},
+{h:`Landbouw: eten voor het hele rijk`,t:`De meeste mensen in het rijk werkten op het land. Ze kweekten <b>graan</b> voor brood, <b>olijven</b> voor olijfolie en <b>druiven</b> voor wijn. De grote steden en het leger hadden heel veel eten nodig. Zonder landbouw geen eten, en zonder eten geen sterk leger.`,w:`Rome haalde ook graan uit Egypte, met grote schepen. Arme mensen in Rome kregen soms gratis graan.`},
+{h:`Romeinse ideeën die we nog gebruiken`,t:`De Romeinen waren knappe bouwers en uitvinders. Veel van hun ideeën gebruiken we vandaag nog:`,x:ul([`<b>Wegen</b>: lange, rechte wegen van steen.`,`<b>Bruggen</b> en <b>aquaducten</b>: bruggen die water naar de stad brengen.`,`<b>Beton</b>: om sterke gebouwen te maken.`,`<b>Geld</b>: munten met het hoofd van de keizer.`,`<b>Romeinse cijfers</b>: I, V, X, L, C, D en M.`]),w:`Het Pantheon in Rome heeft een koepel van beton. Die staat er al bijna 1900 jaar!`},
+{h:`Romeinse bouwwerken`,t:`Hoe heet het bouwwerk, en waarvoor dient het?`,x:ul([`<b>Aquaduct</b>: brengt water naar de stad.`,`<b>Heirbaan</b>: een stenen weg, voor soldaten en handelaars.`,`<b>Amfitheater</b>, zoals het Colosseum: om naar gladiatoren en spelen te kijken.`,`<b>Thermen</b>: een groot badhuis om te baden, te sporten en bij te praten.`,`<b>Forum</b>: het plein met markt, rechtbank en vergaderzaal.`,`<b>Tempel</b>: een huis voor een god.`]),w:`In het Colosseum in Rome konden ongeveer 50.000 mensen tegelijk kijken.`}
+],
+qs:[
+{t:'mc',q:`Wie mocht stemmen in Rome?`,a:[`Mannen die Romeins burger waren`,`Alle vrouwen`,`Slaafgemaakten`,`Iedereen die in het rijk woonde`],e:`Alleen mannen die Romeins burger waren, mochten stemmen. Vrouwen en slaafgemaakten niet.`},
+{t:'mc',q:`Welke plicht had een Romeinse burger?`,a:[`In het leger dienen en belasting betalen`,`Elke dag een tempel bouwen`,`Gladiator worden`,`Geen enkele, hij had alleen rechten`],e:`Burgers hadden rechten, zoals stemmen, maar ook plichten: in het leger dienen en belasting betalen.`},
+{t:'tf',q:`In het Romeinse Rijk had iedereen dezelfde rechten.`,v:false,e:`Burgers, vrouwen, vreemdelingen en slaafgemaakten hadden niet dezelfde rechten.`},
+{t:'mc',q:`Waarom was Cornelia Africana een bijzondere vrouw?`,a:[`Ze was heel slim en kreeg zelfs een standbeeld in Rome`,`Ze was de eerste keizerin van Rome`,`Ze won een wagenrace`,`Ze was de baas van het leger`],e:`Cornelia was goed opgeleid, schreef mooie brieven en voedde haar kinderen alleen op. Ze kreeg een standbeeld: heel uitzonderlijk voor een vrouw.`},
+{t:'mc',q:`Cornelia zei: "Dit zijn mijn juwelen." Waar wees ze naar?`,a:[`Naar haar kinderen`,`Naar haar gouden ringen`,`Naar haar munten`,`Naar haar huis`],e:`Voor Cornelia waren haar kinderen meer waard dan alle juwelen.`},
+{t:'mc',q:`Hoe maakten slaafgemaakten het Romeinse Rijk groter en sterker?`,a:[`Ze deden veel zwaar werk zonder loon`,`Ze kozen de keizer`,`Ze betaalden veel belastingen`,`Ze schreven alle wetten`],e:`Slaafgemaakten werkten op het land, in mijnen, in huizen en bij het bouwen. Ze kregen geen loon. Zo werd het rijk rijker.`},
+{t:'mc',q:`Waarom was landbouw zo belangrijk voor het Romeinse Rijk?`,a:[`Het gaf eten aan de steden en aan het leger`,`Boeren maakten de wapens`,`Boeren bouwden de wegen`,`Het was een sport voor de keizer`],e:`Zonder graan, olijven en druiven was er geen eten voor de vele mensen en soldaten.`},
+{t:'match',q:`Koppel de Romeinse uitvinding aan waarvoor ze diende.`,pairs:[[`aquaduct`,`water naar de stad brengen`],[`weg`,`snel reizen, ook voor soldaten`],[`munt`,`iets betalen`],[`beton`,`sterke gebouwen maken`]],e:`Veel van die Romeinse ideeën gebruiken we vandaag nog steeds.`},
+{t:'match',q:`Koppel het bouwwerk aan waarvoor het dient.`,pairs:[[`amfitheater`,`kijken naar gladiatoren`],[`thermen`,`baden en bijpraten`],[`forum`,`plein met markt`],[`tempel`,`huis voor een god`]],e:`Zo weet je hoe de bouwwerken heten en waarvoor ze dienen.`},
+{t:'mc',q:`Welk van deze dingen kenden de Romeinen NOG NIET?`,a:[`De fiets`,`Beton`,`Stenen wegen`,`Munten`],e:`De fiets bestond nog lang niet. Beton, wegen en munten kenden de Romeinen wel.`}
+]},
+{id:'l20',nr:'Les 20 en 21',title:'De Romeinen zijn de baas',pages:'blz. 44-49',icon:'helmet',
+cards:[
+{h:`Een sterk leger`,t:`Het Romeinse leger was het sterkste van zijn tijd. De soldaten heetten <b>legionairs</b>. Ze trainden elke dag en luisterden goed naar hun leiders. Ze hadden een helm, een groot schild, een kort zwaard en een speer. Zo <b>veroverden</b> ze het ene gebied na het andere.`,w:`Soms vormden soldaten een "schildpad": ze hielden hun schilden boven en rond zich. Zo waren ze beschermd tegen pijlen en stenen.`},
+{h:`Rome tegen Carthago`,t:`<b>Carthago</b> was een rijke stad in Noord-Afrika. Rome en Carthago wilden allebei de baas zijn rond de Middellandse Zee. Ze voerden lang oorlog. De generaal van Carthago heette <b>Hannibal</b>. Hij trok met olifanten over de Alpen naar Italië! Toch <b>won Rome</b>. Daardoor werd Rome een grote macht.`,w:`De Romeinse generaal die Hannibal versloeg, was de vader van Cornelia Africana.`},
+{h:`Caesar verovert Gallië`,t:`<b>Julius Caesar</b> was een beroemde Romeinse generaal. Met zijn leger veroverde hij <b>Gallië</b>: zo noemden de Romeinen het gebied waar nu Frankrijk en België liggen. Daar woonden de <b>Kelten</b>. Ze vochten hard terug, maar Caesar won. Later liet Caesar zich <b>dictator</b> noemen: hij had alleen alle macht.`,w:`Caesar schreef dat de Belgen de dapperste van alle Galliërs waren! In Tongeren staat een standbeeld van Ambiorix, die tegen Caesar vocht.`},
+{h:`Augustus, de eerste keizer`,t:`Na Caesar werd <b>Augustus</b> de baas. Hij werd de <b>eerste keizer</b> van het Romeinse Rijk. Een keizer heeft de macht over het hele rijk. Let op: Julius Caesar was een generaal en dictator, maar <b>geen keizer</b>.`,w:`De maand juli is genoemd naar Julius Caesar, en de maand augustus naar Augustus.`},
+{h:`Drie belangrijke personen`,t:`Waarom zijn deze drie mannen zo belangrijk?`,x:cols([['Hannibal',['generaal van Carthago','trok met olifanten over de Alpen','verloor uiteindelijk van Rome']],['Julius Caesar',['Romeinse generaal','veroverde Gallië','liet zich dictator noemen']],['Augustus',['eerste keizer van Rome','begin van de Pax Romana']]])},
+{h:`De Pax Romana`,t:`<b>Pax Romana</b> betekent "Romeinse vrede". Vanaf keizer Augustus was het ongeveer <b>200 jaar</b> rustig binnen het rijk. Mensen konden veilig reizen over de wegen en over zee. Er werd veel handel gedreven en de steden groeiden.`,w:`Aan de grenzen werd nog wel gevochten, maar binnen het rijk was het rustig.`},
+{h:`De Germanen en de limes`,t:`De rivier de <b>Rijn</b> werd de grens. Ten westen ervan, in Gallië, woonden de <b>Kelten</b>: zij hoorden nu bij het Romeinse Rijk. Ten oosten van de Rijn woonden de <b>Germanen</b>. De Romeinen konden hen niet verslaan. Daarom maakten ze een sterke grens: de <b>limes</b>. Langs die grens stonden forten, wachttorens en muren, en soldaten hielden er de wacht.`,x:steps(['Kelten (Gallië)','de Rijn + de limes','Germanen']),w:`In een groot bos, het Teutoburgerwoud, verloren de Romeinen een zware veldslag tegen de Germanen.`},
+{h:`Iedereen mag Romein worden`,t:`De Romeinen wilden dat overwonnen volkeren <b>deel werden van het rijk</b>. Ze bouwden steden met badhuizen, tempels en wegen. Mensen leerden <b>Latijn</b> en mochten vaak hun eigen goden houden. Wie lang in het leger diende, kon <b>Romeins burger</b> worden. Zo voelden veel volkeren zich na een tijd ook Romein.`,w:`Ook bij ons bouwden de Romeinen steden, zoals Tongeren en Aarlen.`},
+{h:`Belangrijke woorden`,t:`Deze woorden moet je kunnen uitleggen:`,x:ul([`<b>Dictator</b>: iemand die alleen alle macht heeft.`,`<b>Keizer</b>: de baas van het hele Romeinse Rijk.`,`<b>Heirbaan</b>: een Romeinse weg voor het leger. "Heir" is een oud woord voor leger.`,`<b>Limes</b>: de grens van het rijk, met forten en wachttorens.`,`<b>Migratie</b>: met een groep naar een ander gebied trekken om daar te gaan wonen.`]),w:`Door onze streek liep een heirbaan van Bavay over Tongeren naar Keulen.`}
+],
+qs:[
+{t:'mc',q:`Waarom konden de Romeinen zoveel gebieden veroveren?`,a:[`Ze hadden een sterk en goed getraind leger`,`Ze hadden kanonnen en geweren`,`Ze vroegen het gewoon heel vriendelijk`,`Ze hadden de meeste olifanten`],e:`Romeinse soldaten trainden elke dag, waren goed uitgerust en werkten heel goed samen.`},
+{t:'mc',q:`Hoe heette de generaal van Carthago die met olifanten over de Alpen trok?`,a:[`Hannibal`,`Julius Caesar`,`Augustus`,`Romulus`],e:`Hannibal trok met zijn leger en olifanten over de bergen naar Italië.`},
+{t:'mc',q:`Wie won de oorlog tussen Rome en Carthago?`,a:[`Rome`,`Carthago`,`Niemand`,`Sparta`],e:`Rome won. Daardoor werd Rome een grote macht rond de Middellandse Zee.`},
+{t:'mc',q:`Welk gebied veroverden de Romeinen onder leiding van Julius Caesar?`,a:[`Gallië, waar nu Frankrijk en België liggen`,`Egypte`,`China`,`Amerika`],e:`Caesar veroverde Gallië. Ook ons land hoorde daarbij!`},
+{t:'mc',q:`Wie was de eerste keizer van het Romeinse Rijk?`,a:[`Augustus`,`Julius Caesar`,`Hannibal`,`Romulus`],e:`Augustus was de eerste keizer. Let op: Julius Caesar was een generaal, maar geen keizer.`},
+{t:'match',q:`Koppel de persoon aan waarom hij belangrijk is.`,pairs:[[`Hannibal`,`generaal van Carthago met olifanten`],[`Julius Caesar`,`veroverde Gallië`],[`Augustus`,`eerste keizer van Rome`]],e:`Hannibal, Caesar en Augustus: drie namen die je moet kennen.`},
+{t:'mc',q:`Wat is de Pax Romana?`,a:[`Een lange tijd van vrede in het Romeinse Rijk`,`Een Romeins gerecht met pasta`,`Een groot fort aan de grens`,`De oorlog tegen Carthago`],e:`Pax betekent vrede. Ongeveer 200 jaar was het rustig in het rijk, dus mensen konden veilig reizen en handel drijven.`},
+{t:'mc',q:`Wat is de limes?`,a:[`De grens van het Romeinse Rijk, met forten en wachttorens`,`Een soort fruit`,`Een Romeins zwaard`,`Een badhuis`],e:`De limes was de grens van het rijk. Soldaten hielden er de wacht.`},
+{t:'mc',q:`Waarom bouwden de Romeinen de limes?`,a:[`Om het rijk te beschermen tegen de Germanen`,`Om er markt te houden`,`Om tegen Hannibal te vechten`,`Om er spelen te houden`],e:`Ze konden de Germanen niet verslaan. Daarom maakten ze een sterke grens.`},
+{t:'mc',q:`Welke rivier werd de grens tussen het Romeinse Rijk en de Germanen?`,a:[`De Rijn`,`De Tiber`,`De Schelde`,`De Nijl`],e:`Ten oosten van de Rijn woonden de Germanen. Daar liep de limes.`},
+{t:'mc',q:`Welk volk woonde in Gallië, ten westen van de Rijn?`,a:[`De Kelten`,`De Germanen`,`De Spartanen`,`De Egyptenaren`],e:`In Gallië woonden de Kelten. Ten oosten van de Rijn woonden de Germanen.`},
+{t:'mc',q:`Wat is een dictator?`,a:[`Iemand die alleen alle macht heeft`,`Een soldaat aan de grens`,`Iemand die tempels bouwt`,`Een Romeinse god`],e:`Een dictator beslist alles alleen. Julius Caesar liet zich dictator noemen.`},
+{t:'mc',q:`Wat is een heirbaan?`,a:[`Een Romeinse weg voor het leger`,`Een badhuis`,`Een Romeinse munt`,`Een muur aan de grens`],e:`"Heir" is een oud woord voor leger. Een heirbaan is een Romeinse legerweg.`},
+{t:'mc',q:`Wat betekent migratie?`,a:[`Met een groep naar een ander gebied trekken om er te wonen`,`Een oorlog winnen`,`Een weg aanleggen`,`Belasting betalen`],e:`Bij migratie verhuizen mensen naar een ander gebied om er te gaan wonen.`},
+{t:'order',q:`Zet in de juiste volgorde.`,items:[`Rome is een klein stadje`,`Rome verslaat Carthago en Hannibal`,`Caesar verovert Gallië`,`Augustus wordt de eerste keizer`],e:`Eerst was Rome klein. Daarna versloeg het Carthago, veroverde Caesar Gallië en werd Augustus keizer.`},
+{t:'tf',q:`De Romeinen moedigden overwonnen volkeren aan om ook Romein te worden.`,v:true,e:`Ze bouwden steden, wegen en badhuizen. Mensen leerden Latijn en konden zelfs Romeins burger worden.`}
+]},
+{id:'l26',nr:'Les 26',title:'Pompeï, stad onder de as',pages:'blz. 56-58',icon:'volcano',
+cards:[
+{h:`Een stad onder de as`,t:`<b>Pompeï</b> was een Romeinse stad in Italië, vlak bij de vulkaan <b>Vesuvius</b>. In het jaar 79 barstte de vulkaan uit. Een dikke laag <b>as</b> en steentjes viel op de stad. Pompeï werd helemaal bedolven en verdween.`,w:`Pas zo'n 1700 jaar later begonnen mensen de stad weer op te graven.`},
+{h:`Waarom is Pompeï zo belangrijk?`,t:`De as bedekte alles, en daardoor bleef veel <b>bewaard</b>: huizen, straten, schilderingen op de muren, potten en pannen, zelfs brood in een oven! Voor <b>archeologen</b> en <b>historici</b> is dat een schat: ze zien er hoe de Romeinen <b>elke dag leefden</b>.`,w:`Op de muren staan nog berichtjes van toen: reclame, grapjes en namen van mensen.`},
+{h:`Bronnen uit Pompeï`,t:`Alles wat ons iets vertelt over vroeger, is een <b>bron</b>. Er zijn twee soorten:`,x:cols([['Geschreven bronnen (met tekst)',['berichtjes en reclame op de muren','een brief van Plinius, die de uitbarsting zag']],['Ongeschreven bronnen (zonder tekst)',['huizen en straten met stapstenen','muurschilderingen en mozaïeken','een bakkerij met verkoold brood','potten, pannen en munten']]]),w:`Er was zelfs een mozaïek van een hond met de woorden CAVE CANEM. Dat betekent: "Pas op voor de hond!"`}
+],
+qs:[
+{t:'mc',q:`Wat gebeurde er met de stad Pompeï?`,a:[`Ze werd bedolven onder as van een vulkaan`,`Ze werd overspoeld door de zee`,`Ze werd veroverd door Hannibal`,`Ze werd bedekt door sneeuw`],e:`In het jaar 79 barstte de Vesuvius uit. Pompeï verdween onder een dikke laag as.`},
+{t:'mc',q:`Hoe heet de vulkaan bij Pompeï?`,a:[`De Vesuvius`,`De Olympos`,`De Tiber`,`De Alpen`],e:`De Vesuvius ligt vlak bij Pompeï, in Italië. De Olympos is de berg van de Griekse goden.`},
+{t:'tf',q:`Door de as bleef veel van Pompeï bewaard: huizen, schilderingen en zelfs brood.`,v:true,e:`De as bedekte alles. Daardoor kunnen archeologen nu zien hoe de Romeinen leefden.`},
+{t:'mc',q:`Waarom is Pompeï zo belangrijk voor archeologen en historici?`,a:[`De stad bleef onder de as bijna helemaal bewaard`,`Er wonen nog altijd Romeinen`,`Het was de hoofdstad van het rijk`,`Hannibal woonde er`],e:`Omdat zoveel bewaard bleef, zien we hoe een gewone Romeinse stad eruitzag.`},
+{t:'mc',q:`Welke bron uit Pompeï is een GESCHREVEN bron?`,a:[`Een brief over de uitbarsting`,`Een pot uit een keuken`,`Een verkoold brood`,`Een straat met stapstenen`],e:`Een geschreven bron is een tekst. Plinius schreef een brief over de uitbarsting.`},
+{t:'mc',q:`Welke bron is een ONGESCHREVEN bron?`,a:[`Een verkoold brood uit een bakkerij`,`Een brief`,`Een boek`,`Een berichtje op een muur`],e:`Ongeschreven bronnen zijn voorwerpen, gebouwen en tekeningen zonder tekst.`},
+{t:'mc',q:`Wat leren we vooral uit Pompeï?`,a:[`Hoe de Romeinen elke dag leefden`,`Hoe dinosaurussen leefden`,`Hoe je een vulkaan bouwt`,`Hoe de Olympische Spelen begonnen`],e:`Pompeï is als een foto van een gewone Romeinse stad, bijna 2000 jaar geleden.`},
+{t:'mc',q:`Wie graven oude steden zoals Pompeï op?`,a:[`Archeologen`,`Astronauten`,`Brandweerlui`,`Bakkers`],e:`Archeologen zoeken en onderzoeken spullen uit het verleden.`}
+]},
+{id:'l29',nr:'Les 29',title:'De Romeinen en het christendom',pages:'blz. 59-61',icon:'temple',
+cards:[
+{h:`Veel goden en de keizer`,t:`Eerst geloofden de Romeinen in <b>veel goden</b>. <b>Jupiter</b> was de oppergod. Mars was de god van de oorlog, Venus de godin van de liefde en Neptunus de god van de zee. Veel goden namen ze over van de Grieken, met een andere naam: Zeus werd Jupiter. Ook de <b>keizer</b> werd vereerd als een god. Voor hun goden bouwden ze <b>tempels</b> en brachten ze offers.`,w:`Planeten zijn genoemd naar Romeinse goden: Mars, Venus, Jupiter en Neptunus!`},
+{h:`Wie is Jezus Christus?`,t:`<b>Jezus</b> leefde ongeveer 2000 jaar geleden in Judea, een gebied in het oosten van het Romeinse Rijk. Hij was een Jood. Hij vertelde over God en over liefde voor alle mensen, ook voor armen en zieken. De Romeinen lieten hem doden aan een kruis. Zijn volgelingen geloofden dat hij de <b>zoon van God</b> is. Zij werden <b>christenen</b> genoemd.`,w:`Wij tellen de jaren vanaf de geboorte van Jezus. Daarom zeggen we "voor Christus" en "na Christus".`},
+{h:`Een nieuw geloof groeit`,t:`Christenen geloven in <b>één God</b>. Ze reisden rond en vertelden over hun geloof. Dankzij de goede Romeinse <b>wegen</b> en de <b>vrede</b> in het rijk verspreidde het christendom zich snel.`,w:`Christenen gebruikten soms een vis als geheim teken.`},
+{h:`Eerst verboden, later vrij`,t:`Christenen wilden geen offers brengen aan de Romeinse goden en de keizer. Daarom werden ze soms <b>vervolgd</b> en gestraft. Toch werden het er steeds meer. In het jaar 313 gaf keizer <b>Constantijn</b> hen de vrijheid om hun geloof te beleven. Hij koos zelf voor het christendom en liet kerken bouwen. Later werd het christendom het <b>belangrijkste geloof</b> van het rijk.`,x:steps(['Veel goden en de keizer','Jezus en de eerste christenen','Christendom verspreidt zich','Constantijn geeft vrijheid'])}
+],
+qs:[
+{t:'mc',q:`Waarin geloofden de Romeinen eerst?`,a:[`In veel goden`,`In één God`,`In geen enkele god`,`Alleen in de zon`],e:`Eerst vereerden de Romeinen veel goden, zoals Jupiter, Mars en Venus.`},
+{t:'tf',q:`De Romeinen vereerden ook hun keizer als een god.`,v:true,e:`Naast de vele goden werd ook de keizer vereerd als een god.`},
+{t:'match',q:`Koppel de Romeinse god aan wat hij of zij doet.`,pairs:[[`Jupiter`,`oppergod, baas van de goden`],[`Mars`,`god van de oorlog`],[`Neptunus`,`god van de zee`],[`Venus`,`godin van de liefde`]],e:`Planeten in ons zonnestelsel dragen nog steeds deze namen!`},
+{t:'mc',q:`Wie is Jezus Christus?`,a:[`Iemand uit Judea die vertelde over God. Christenen geloven dat hij de zoon van God is.`,`Een Romeinse keizer`,`Een Griekse god`,`Een generaal van Carthago`],e:`Jezus leefde ongeveer 2000 jaar geleden in het Romeinse Rijk. Zijn volgelingen werden christenen.`},
+{t:'mc',q:`Christenen geloven in...`,a:[`één God`,`veel goden`,`de keizer als god`,`Jupiter`],e:`Christenen geloven in één God. Dat was nieuw voor veel Romeinen.`},
+{t:'mc',q:`Hoe kon het christendom zich snel verspreiden in het Romeinse Rijk?`,a:[`Via de Romeinse wegen en dankzij de vrede in het rijk`,`Via het internet`,`Met vliegtuigen`,`Omdat Hannibal erover vertelde`],e:`Dankzij de goede wegen en de Pax Romana konden mensen veilig reizen en over hun geloof vertellen.`},
+{t:'tf',q:`Christenen werden eerst soms vervolgd, omdat ze geen offers wilden brengen aan de Romeinse goden en de keizer.`,v:true,e:`Daarom werden ze soms gestraft. Toch werden het er steeds meer.`},
+{t:'mc',q:`Hoe zorgde keizer Constantijn ervoor dat het christendom kon groeien?`,a:[`Hij gaf christenen de vrijheid om hun geloof te beleven`,`Hij verbood de christenen`,`Hij versloeg Hannibal`,`Hij bouwde de limes`],e:`In het jaar 313 kregen christenen vrijheid. Constantijn liet ook kerken bouwen.`},
+{t:'order',q:`Zet in de juiste volgorde.`,items:[`De Romeinen geloven in veel goden`,`Jezus leeft en krijgt volgelingen`,`Christenen worden soms vervolgd`,`Constantijn geeft christenen vrijheid`],e:`Van veel goden naar het christendom: zo veranderde het geloof in het Romeinse Rijk.`}
+]}
+];
+
+const N={id:'num',nr:'Spel bij les 18',title:'Romeinse cijfers',pages:'10 vragen',icon:'tab',gen:true,
+cards:[
+{h:`De Romeinse cijfers`,t:`De Romeinen schreven getallen met letters. Er zijn zeven tekens:`,x:`<div class="nums">${[['I',1],['V',5],['X',10],['L',50],['C',100],['D',500],['M',1000]].map(r=>`<div><b>${r[0]}</b>${r[1]}</div>`).join('')}</div>`,sx:`I is 1. V is 5. X is 10. L is 50. C is 100. D is 500. En M is 1000.`,w:`Op oude klokken en gebouwen zie je ze nog vaak!`},
+{h:`Zo lees je ze`,t:`<b>Groot vóór klein: optellen.</b><br>VI = 5 + 1 = 6 &nbsp;·&nbsp; XII = 10 + 1 + 1 = 12</p><p><b>Klein vóór groot: aftrekken.</b><br>IV = 5 − 1 = 4 &nbsp;·&nbsp; IX = 10 − 1 = 9</p><p><b>Hetzelfde teken</b> mag hoogstens 3 keer na elkaar.<br>III = 3, maar 4 schrijf je als IV.`,s:`Zo lees je Romeinse cijfers. Staat een groot teken vóór een klein teken, dan tel je op. V I is 5 plus 1, dat is 6. Staat een klein teken vóór een groot teken, dan trek je af. I V is 5 min 1, dat is 4. Hetzelfde teken mag hoogstens drie keer na elkaar staan.`}
+]};
+
+/* ---------- Romeinse cijfers ---------- */
+const RM=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+const dec=n=>{const p=[];for(const [v,r] of RM)while(n>=v){p.push([r,v]);n-=v}return p};
+const roman=n=>dec(n).map(p=>p[0]).join('');
+const POOL=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,23,24,25,26,28,29,30,34,35,39,40,50,60,100,500,1000];
+function numQ(n,dir){
+  let c=n>=100?[50,100,500,1000]:[n+1,n-1,n+5,n-5,n+10,n-10,n+2,n-2];
+  c=shuffle([...new Set(c.filter(x=>x>0&&x!==n))]).slice(0,3);
+  const R=roman(n),parts=dec(n);
+  const e=parts.length>1?`${R} = ${parts.map(p=>`${p[0]} (${p[1]})`).join(' + ')} = ${n}`:`${R} = ${n}`;
+  return dir?{t:'mc',q:`Hoe schrijf je ${n} in Romeinse cijfers?`,a:[R,...c.map(roman)],e,les:'num',rom:1,sf:`Het juiste antwoord is ${sp(R)}.`}
+            :{t:'mc',q:`Welk getal is ${R}?`,a:[String(n),...c.map(String)],e,les:'num',s:`Welk getal is ${sp(R)}?`,sf:`Het juiste antwoord is ${n}.`};
+}
+const numQs=k=>shuffle(POOL).slice(0,k).map((n,j)=>numQ(n,j%2));
+
+/* ---------- Grote toetsen ---------- */
+const take=(ls,k)=>ls.flatMap(l=>shuffle(l.qs).slice(0,k).map(q=>({...q,les:l.id})));
+const TS=[
+{id:'toets-g',nr:'Grote toets',title:'De oude Grieken',pages:'12 vragen',icon:'laurel',make:()=>take(G,3)},
+{id:'toets',nr:'Grote toets',title:'De Romeinen',pages:'16 vragen',icon:'laurel',make:()=>[...take(L,3),...numQs(1)]},
+{id:'toets-all',nr:'Grote toets',title:'Grieken én Romeinen',pages:'19 vragen',icon:'laurel',make:()=>[...take([...G,...L],2),...numQs(1)]}
+];
+const ALL=[...G,...L,N];
+
+/* ---------- Voortgang ---------- */
+const KEY='romeinen-oefenen-v1';
+let P={s:{},d:0,snd:1};
+function load(d){try{const r=localStorage.getItem(KEY);if(r)Object.assign(P,JSON.parse(r))}catch(e){}if(d&&d.P)Object.assign(P,d.P);P.s=P.s||{}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+window.claude?.hot?.snapshot?.(()=>({P}));
+
+/* ---------- Voorlezen & geluid ---------- */
+const canSpeak='speechSynthesis' in window;
+let voice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices();voice=v.find(x=>/^nl[-_]BE/i.test(x.lang))||v.find(x=>/^nl/i.test(x.lang))||null}catch(e){}}
+if(canSpeak){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
+function hush(){try{if(canSpeak)speechSynthesis.cancel()}catch(e){}}
+function say(t){if(!canSpeak||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'nl-BE';if(voice)u.voice=voice;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+const spk=k=>canSpeak?`<button class="spk" data-act="say" data-k="${k}">${SPK}<span>Lees voor</span></button>`:'';
+let ac=null;
+function tone(ok){if(!P.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();(ok?[523,784]:[311,233]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.12;o.type=ok?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)})}catch(e){}}
+
+/* ---------- Schermen ---------- */
+let S={},cur={};
+const getLes=id=>ALL.find(l=>l.id===id);
+function drawTop(){
+  $('#cd').textContent=P.d||0;
+  const ids=[...ALL,...TS].map(x=>x.id);
+  $('#cs').textContent=ids.reduce((a,id)=>a+(P.s[id]||0),0)+' / '+ids.length*3;
+  $('#snd').innerHTML=P.snd?SPK:MUTE;
+}
+function drawMap(){
+  const card=(l,act,cls='')=>`<button class="les ${cls}" data-act="${act}" data-id="${l.id}">${I[l.icon]}<span><small>${l.nr} · ${l.pages}</small><b>${l.title}</b><span class="stars" aria-label="${P.s[l.id]||0} van 3 sterren">${stars(P.s[l.id]||0)}</span></span></button>`;
+  const sec=(h,c,inner)=>`<h3 class="mh" style="--c:${c}">${h}</h3><div class="grid">${inner}</div>`;
+  $('#map').innerHTML=sec('De oude Grieken','var(--blue)',G.map(l=>card(l,'les','gr')).join(''))
+    +sec('De Romeinen','var(--red)',[...L,N].map(l=>card(l,'les')).join(''))
+    +sec('Grote oefentoetsen','var(--ochre)',TS.map(t=>card(t,'toets','big')).join(''));
+}
+function home(){hush();$('#home').hidden=false;const v=$('#view');v.hidden=true;v.innerHTML='';drawMap();drawTop();window.scrollTo(0,0)}
+function view(h){hush();$('#home').hidden=true;const v=$('#view');v.hidden=false;v.innerHTML=h;window.scrollTo(0,0)}
+const crumb=r=>`<div class="crumb"><button class="ghost" data-act="home">← Naar de kaart</button><span>${r}</span></div>`;
+
+function openLesson(id){S.les=getLes(id);S.c=0;renderCard()}
+function renderCard(){
+  const l=S.les,c=l.cards[S.c],n=l.cards.length,last=S.c===n-1;
+  cur.card=c.s||(c.h+'. '+strip(c.t)+' '+(c.sx||strip(c.x||''))+(c.w?' Weetje: '+strip(c.w):''));
+  view(`<div class="stage">${crumb(l.nr+' · '+l.pages)}
+  <article class="lcard"><div class="lhead">${I[l.icon]}<div><small>Kaartje ${S.c+1} van ${n}</small><h2>${c.h}</h2></div>${spk('card')}</div>
+  <p>${c.t}</p>${c.x||''}${c.w?`<div class="weetje"><strong>Weetje!</strong>${c.w}</div>`:''}</article>
+  <div class="dots" aria-hidden="true">${l.cards.map((_,i)=>`<i class="${i===S.c?'on':''}"></i>`).join('')}</div>
+  <div class="nav">${S.c>0?'<button class="sec" data-act="prev">Vorige</button>':''}${last?'<button class="pri" data-act="quiz">Start de quiz!</button>':'<button class="pri" data-act="next">Volgende</button>'}</div>
+  ${last?'':'<button class="ghost skip" data-act="quiz">Ik ken het al, meteen naar de quiz</button>'}</div>`);
+}
+
+function lessonQuiz(){
+  const l=S.les;
+  const list=l.gen?numQs(10):shuffle(l.qs).slice(0,10).map(q=>({...q,les:l.id}));
+  startQuiz(list,{type:'les',id:l.id},l.nr+' · quiz');
+}
+function startToets(id){const t=TS.find(x=>x.id===id)||TS[1];startQuiz(shuffle(t.make()),{type:'toets',id:t.id},t.nr+': '+t.title)}
+function startQuiz(list,mode,title){S.q={list,mode,title,i:0,ok:0,wrong:[],per:{}};showQ()}
+
+function showQ(){
+  const Q=S.q,q=Q.list[Q.i],n=Q.list.length;Q.done=false;let body='',sx='';
+  if(q.t==='match'){
+    Q.Lo=shuffle(q.pairs.map((_,i)=>i));Q.Ro=shuffle(q.pairs.map((_,i)=>i));Q.sel=null;Q.miss=0;Q.got=0;
+    body=`<div class="match"><div>${Q.Lo.map(i=>`<button class="mt" data-act="ml" data-i="${i}">${esc(q.pairs[i][0])}</button>`).join('')}</div><div>${Q.Ro.map(i=>`<button class="mt" data-act="mr" data-i="${i}">${esc(q.pairs[i][1])}</button>`).join('')}</div></div><p class="hint">Tik eerst links op een woord, en dan rechts op de juiste uitleg.</p>`;
+    sx=' '+q.pairs.map(p=>p[0]).join(', ')+'.';
+  }else if(q.t==='order'){
+    let o;do{o=shuffle(q.items.map((_,i)=>i))}while(o.every((v,k)=>v===k));
+    Q.pool=o;Q.pick=[];
+    body=`<p class="hint">Tik de zinnen aan: eerst wat het eerst gebeurde.</p><ol class="slots" id="slots"></ol><div class="pool" id="pool"></div><button class="ghost" id="ordreset" data-act="ordreset">Opnieuw beginnen</button>`;
+    sx=' '+o.map(i=>q.items[i]).join('. ')+'.';
+  }else{
+    const opts=q.t==='tf'?[{s:'Waar',ok:q.v},{s:'Niet waar',ok:!q.v}]:shuffle(q.a.map((s,i)=>({s,ok:i===0})));
+    Q.opts=opts;
+    body=`<div class="opts">${opts.map((o,i)=>`<button class="opt${q.rom?' rom':''}" data-act="opt" data-i="${i}">${esc(o.s)}</button>`).join('')}</div>`;
+    sx=q.t==='tf'?' Waar of niet waar?':' '+opts.map(o=>q.rom?sp(o.s):o.s).join('. Of: ')+'?';
+  }
+  cur.q=(q.s||q.q)+sx;
+  view(`<div class="stage">${crumb(esc(Q.title))}
+  <div class="bar"><i style="width:${Q.i/n*100}%"></i></div>
+  <div class="qhead"><span>Vraag ${Q.i+1} van ${n}</span>${spk('q')}</div>
+  <h2 class="q">${esc(q.q)}</h2>${body}<div id="fb" aria-live="polite"></div></div>`);
+  if(q.t==='order')drawOrder();
+}
+function drawOrder(){
+  const Q=S.q,q=Q.list[Q.i];
+  $('#slots').innerHTML=q.items.map((_,k)=>{const v=Q.pick[k];return v==null?'<li></li>':`<li class="f${Q.done?(v===k?' ok':' bad'):''}">${esc(q.items[v])}</li>`}).join('');
+  $('#pool').innerHTML=Q.pool.filter(i=>!Q.pick.includes(i)).map(i=>`<button data-act="ord" data-i="${i}">${esc(q.items[i])}</button>`).join('');
+}
+function pickOpt(i){
+  const Q=S.q;if(Q.done)return;Q.done=true;
+  $$('.opt').forEach((b,j)=>{b.disabled=true;if(Q.opts[j].ok)b.classList.add('ok');else if(j===i)b.classList.add('bad')});
+  end(Q.opts[i].ok);
+}
+function flash(b,c){b.classList.add(c);setTimeout(()=>b.classList.remove(c),650)}
+function ml(i,b){const Q=S.q;if(Q.done)return;$$('[data-act=ml]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');Q.sel=i}
+function mr(i,b){
+  const Q=S.q,q=Q.list[Q.i];if(Q.done)return;
+  if(Q.sel==null){$$('[data-act=ml]:not(:disabled)').forEach(x=>flash(x,'sel'));return}
+  if(i===Q.sel){
+    const lb=$(`[data-act=ml][data-i="${i}"]`);lb.classList.remove('sel');lb.classList.add('ok');b.classList.add('ok');lb.disabled=b.disabled=true;Q.sel=null;Q.got++;
+    if(Q.got===q.pairs.length)end(Q.miss<=1);else tone(true);
+  }else{Q.miss++;flash(b,'bad');tone(false)}
+}
+function ord(i){
+  const Q=S.q,q=Q.list[Q.i];if(Q.done||Q.pick.includes(i))return;Q.pick.push(i);
+  if(Q.pick.length===q.items.length){Q.done=true;drawOrder();const r=$('#ordreset');if(r)r.remove();end(Q.pick.every((v,k)=>v===k))}
+  else drawOrder();
+}
+function end(ok){
+  const Q=S.q,q=Q.list[Q.i];Q.done=true;
+  if(ok)Q.ok++;else Q.wrong.push(q);
+  const k=q.les||'x';(Q.per[k]=Q.per[k]||[0,0])[1]++;if(ok)Q.per[k][0]++;
+  tone(ok);
+  let ex='';
+  if(!ok&&q.t==='order')ex=`<p><b>Zo is het juist:</b></p><ol>${q.items.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`;
+  if(!ok&&q.t==='tf')ex=`<p>Het juiste antwoord is: <b>${q.v?'Waar':'Niet waar'}</b>.</p>`;
+  if(!ok&&q.t==='match')ex=`<p>Je koos ${Q.miss} keer verkeerd. Probeer het straks nog eens!</p>`;
+  const h=ok?pick(['Goed zo!','Super!','Knap gedaan!','Helemaal juist!','Bravo!']):pick(['Oei, net niet.','Bijna!','Niet helemaal.']);
+  cur.fb=h+' '+(q.sf||q.e);
+  const last=Q.i===Q.list.length-1,fb=$('#fb');
+  fb.innerHTML=`<div class="fb ${ok?'ok':'bad'}"><div class="fbh">${ok?YES:NO}<b>${h}</b>${spk('fb')}</div><p>${esc(q.e)}</p>${ex}<button class="pri" data-act="nextq">${last?'Bekijk je score':'Volgende vraag'}</button></div>`;
+  setTimeout(()=>{try{fb.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}},60);
+}
+function nextQ(){const Q=S.q;Q.i++;Q.i<Q.list.length?showQ():results()}
+
+function confetti(){
+  const c=document.createElement('div');c.className='conf';
+  c.innerHTML=Array.from({length:28},(_,k)=>`<i style="left:${(Math.random()*100).toFixed(1)}%;background:${['#f2b33d','#a02c25','#3f7d3a','#1f5f8b'][k%4]};animation-delay:${(Math.random()*.7).toFixed(2)}s"></i>`).join('');
+  document.body.append(c);setTimeout(()=>c.remove(),3500);
+}
+function results(){
+  const Q=S.q,n=Q.list.length,ok=Q.ok,p=ok/n,st=p===1?3:p>=.7?2:p>=.4?1:0;
+  P.d=(P.d||0)+ok;
+  if(!Q.mode.retry)P.s[Q.mode.id]=Math.max(P.s[Q.mode.id]||0,st);
+  save();drawTop();
+  const msg=['Niet erg! Lees de kaartjes nog eens rustig en probeer opnieuw.','Goed bezig! Nog een beetje oefenen en je kent het.','Heel goed gedaan! Je weet al heel veel.','Perfect! Jij bent een echte kenner!'][st];
+  let rows='';
+  if(Q.mode.type==='toets'){
+    rows=`<h3>Zo deed je het per les</h3><div class="rows">${ALL.map(l=>{const r=Q.per[l.id];if(!r)return'';const w=Math.round(r[0]/r[1]*100);return `<div class="row"><span><b>${l.nr}</b> · ${esc(l.title)}</span><span>${r[0]} van ${r[1]}</span><div class="tr"><i class="${w<100?'low':''}" style="width:${w}%"></i></div>${w<100?`<button class="ghost" data-act="les" data-id="${l.id}">Kaartjes nog eens lezen</button>`:''}</div>`}).join('')}</div>`;
+  }
+  view(`<div class="stage res">${crumb(esc(Q.title))}
+  <svg class="mas" viewBox="0 0 120 120" role="img" aria-label="Pullus de kip"><use href="#pullus"/></svg>
+  <h2>${msg}</h2>
+  <div class="bigst" aria-label="${st} van 3 sterren">${stars(st)}</div>
+  <p class="score">Je had er ${ok} van de ${n} juist.</p>
+  <div class="earn">${COIN}+${ok} munten</div>
+  ${rows}
+  <div class="btns">${Q.wrong.length?`<button class="pri" data-act="retry">Oefen je foutjes (${Q.wrong.length})</button>`:''}<button class="${Q.wrong.length?'sec':'pri'}" data-act="again">Nog eens spelen</button><button class="sec" data-act="home">Terug naar de kaart</button></div></div>`);
+  if(st===3)confetti();
+}
+function again(){const m=S.q.mode;if(m.type==='toets')startToets(m.id);else{S.les=getLes(m.id);lessonQuiz()}}
+function retry(){const Q=S.q;startQuiz(shuffle(Q.wrong),{...Q.mode,retry:true},'Je foutjes oefenen')}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+  const a=b.dataset.act,i=+b.dataset.i;
+  if(a==='home')home();
+  else if(a==='les')openLesson(b.dataset.id);
+  else if(a==='toets')startToets(b.dataset.id);
+  else if(a==='prev'){S.c--;renderCard()}
+  else if(a==='next'){S.c++;renderCard()}
+  else if(a==='quiz')lessonQuiz();
+  else if(a==='opt')pickOpt(i);
+  else if(a==='ml')ml(i,b);
+  else if(a==='mr')mr(i,b);
+  else if(a==='ord')ord(i);
+  else if(a==='ordreset'){if(!S.q.done){S.q.pick=[];drawOrder()}}
+  else if(a==='nextq')nextQ();
+  else if(a==='retry')retry();
+  else if(a==='again')again();
+  else if(a==='say')say(cur[b.dataset.k]);
+  else if(a==='snd'){P.snd=P.snd?0:1;save();drawTop()}
+  else if(a==='reset'){
+    if(b.dataset.sure){P={s:{},d:0,snd:P.snd};save();b.dataset.sure='';b.textContent='Voortgang gewist';drawMap();drawTop()}
+    else{b.dataset.sure='1';b.textContent='Zeker? Tik nog eens'}
+  }
+});
+
+const start=d=>{load(d);home()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

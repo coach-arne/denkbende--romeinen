@@ -1,0 +1,54 @@
+.tile {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  padding: 14px;
+  min-height: 100px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+.tile:active {
+  transform: scale(0.98);
+}
+.icon {
+  width: 64px;
+  height: 64px;
+  flex: none;
+}
+.text {
+  display: block;
+  flex: 1;
+}
+.label {
+  display: block;
+  color: var(--soft);
+  font-size: 15px;
+}
+.title {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.stars {
+  display: flex;
+  gap: 2px;
+  margin-top: 4px;
+}
+.greek {
+  border-left: 8px solid var(--blue);
+}
+.exam {
+  --star-off: #ffffff40;
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+.exam .label {
+  color: #ffe0bd;
+}

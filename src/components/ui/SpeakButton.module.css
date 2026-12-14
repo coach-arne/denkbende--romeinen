@@ -1,0 +1,17 @@
+.spk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--ochre);
+  color: #2a1f1a;
+  border-radius: 99px;
+  padding: 0 14px;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: 16px;
+  flex: none;
+}
+.spk svg {
+  width: 22px;
+  height: 22px;
+}

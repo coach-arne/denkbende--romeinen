@@ -1,0 +1,87 @@
+.res {
+  text-align: center;
+}
+.mascot {
+  width: 150px;
+  height: 150px;
+  animation: hop 0.9s ease-in-out infinite alternate;
+}
+@keyframes hop {
+  to {
+    transform: translateY(-10px);
+  }
+}
+.res h2 {
+  font-size: clamp(26px, 6vw, 38px);
+}
+.bigStars {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+.bigStars svg {
+  width: 54px;
+  height: 54px;
+}
+.score {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+.earn {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--card);
+  border-radius: 99px;
+  padding: 6px 16px;
+  font-weight: 700;
+  margin: 10px 0;
+}
+.earn svg {
+  width: 24px;
+  height: 24px;
+}
+.res h3 {
+  margin-top: 18px;
+  font-size: 22px;
+}
+.rows {
+  text-align: left;
+  display: grid;
+  gap: 12px;
+  margin: 12px 0;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 10px;
+  align-items: center;
+  font-size: 17px;
+}
+.track {
+  grid-column: 1 / -1;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--line);
+  overflow: hidden;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: var(--ok);
+}
+.track i.low {
+  background: var(--ochre);
+}
+.reread {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding-left: 0;
+}
+.btns {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}

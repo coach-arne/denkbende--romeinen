@@ -1,0 +1,32 @@
+.pri,
+.sec {
+  min-height: 56px;
+  padding: 0 24px;
+  border-radius: 18px;
+  font-weight: 700;
+  font-size: 19px;
+}
+.pri {
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 4px 0 #0003;
+}
+.sec {
+  background: var(--card);
+  border: 2px solid var(--line);
+}
+.ghost {
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 12px;
+  font-weight: 700;
+  color: var(--red);
+  font-size: 16px;
+}
+/* Links die als knop getoond worden */
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}

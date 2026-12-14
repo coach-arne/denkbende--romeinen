@@ -1,0 +1,12 @@
+.crumb {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--soft);
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+.back {
+  padding-left: 0;
+}

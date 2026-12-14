@@ -1,0 +1,90 @@
+.list {
+  margin: 0 0 6px;
+  padding-left: 22px;
+  font-size: 19px;
+  line-height: 1.5;
+}
+.list li {
+  margin: 6px 0;
+}
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 4px 0 8px;
+}
+.steps span {
+  background: var(--bg);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 6px 10px;
+  font-weight: 700;
+  font-size: 17px;
+}
+.steps i {
+  color: var(--red);
+  font-style: normal;
+  font-weight: 700;
+}
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.col {
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+.col h3 {
+  font-size: 18px;
+  color: var(--red);
+}
+.col ul {
+  font-size: 17px;
+  margin: 6px 0 0;
+  padding-left: 22px;
+  line-height: 1.5;
+}
+.col li {
+  margin: 6px 0;
+}
+.col p {
+  font-size: 17px;
+  line-height: 1.45;
+  margin: 4px 0;
+}
+.col svg {
+  width: 20px;
+  height: 20px;
+  vertical-align: -4px;
+}
+.nums {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+  gap: 8px;
+  margin: 8px 0;
+}
+.nums div {
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 8px;
+  text-align: center;
+  font-weight: 700;
+}
+.nums b {
+  display: block;
+  font:
+    700 30px/1.1 Cinzel,
+    Georgia,
+    serif;
+  color: var(--red);
+}
+.greek b {
+  font:
+    700 26px/1.2 Georgia,
+    'Times New Roman',
+    serif;
+}

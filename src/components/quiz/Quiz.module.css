@@ -1,0 +1,175 @@
+.bar {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--line);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--ochre);
+  border-radius: 6px;
+  transition: width 0.3s;
+}
+.qhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: var(--soft);
+  font-size: 16px;
+}
+.question {
+  font-size: clamp(22px, 4.6vw, 28px);
+  margin: 10px 0 16px;
+  line-height: 1.3;
+}
+
+/* Antwoordknoppen (meerkeuze, waar/niet waar, koppelen, volgorde) */
+.opts,
+.pool {
+  display: grid;
+  gap: 10px;
+}
+.opt,
+.mt,
+.pool button {
+  min-height: 58px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 3px solid var(--line);
+  text-align: left;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  transition: transform 0.1s;
+}
+.opt:active,
+.mt:active,
+.pool button:active {
+  transform: scale(0.98);
+}
+.rom {
+  font:
+    700 24px Cinzel,
+    Georgia,
+    serif;
+  text-align: center;
+}
+.opt:disabled,
+.mt:disabled {
+  cursor: default;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}
+.opt:disabled:not(.ok):not(.bad) {
+  opacity: 0.5;
+}
+.ok {
+  background: var(--okbg) !important;
+  border-color: var(--ok) !important;
+}
+.bad {
+  background: var(--badbg) !important;
+  border-color: var(--bad) !important;
+}
+
+/* Koppelen */
+.match {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.match > div {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.mt {
+  font-size: 17px;
+  min-height: 66px;
+  padding: 8px 10px;
+  overflow-wrap: anywhere;
+}
+.mt.sel {
+  border-color: var(--ochre);
+  background: var(--bg);
+}
+.hint {
+  color: var(--soft);
+  font-size: 16px;
+  margin: 10px 0;
+}
+
+/* Volgorde */
+.slots {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+  display: grid;
+  gap: 8px;
+  counter-reset: s;
+}
+.slots li {
+  counter-increment: s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  border: 3px dashed var(--line);
+  font-weight: 700;
+}
+.slots li::before {
+  content: counter(s);
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+.slots li.filled {
+  border-style: solid;
+  background: var(--card);
+}
+
+/* Feedback na een antwoord */
+.fb {
+  margin-top: 18px;
+  border-radius: 20px;
+  padding: 16px;
+  border: 3px solid;
+}
+.fbHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  flex-wrap: wrap;
+}
+.fbHead b {
+  flex: 1;
+}
+.fbHead > svg {
+  width: 38px;
+  height: 38px;
+  flex: none;
+}
+.fb p {
+  margin: 8px 0 12px;
+  font-size: 19px;
+}
+.fb ol {
+  margin: 0 0 12px;
+  padding-left: 24px;
+  font-size: 18px;
+}
+.next {
+  width: 100%;
+}

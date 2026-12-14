@@ -1,0 +1,31 @@
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--line);
+}
+.dots i.on {
+  background: var(--red);
+  width: 26px;
+}
+.nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+.next {
+  flex: 1 1 auto;
+  max-width: 320px;
+  margin-left: auto;
+}
+.skip {
+  display: block;
+  margin: 10px auto 0;
+}

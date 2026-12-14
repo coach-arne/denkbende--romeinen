@@ -1,0 +1,102 @@
+/*
+ * Kleurtokens. Bewust GEEN light-dark(): dat werkt pas vanaf Safari 17.5 en laat in oudere
+ * versies alle kleuren wegvallen. Lichte waarden staan op :root, donkere volgen via
+ * prefers-color-scheme of via [data-theme=dark]. De donkere set staat daarom twee keer hieronder;
+ * pas je een waarde aan, pas hem dan op beide plekken aan.
+ */
+:root {
+  color-scheme: light dark;
+
+  --bg: #ffffff;
+  --ink: #2a1f1a;
+  --soft: #6e5d52;
+  --card: #fff3d6;
+  --line: #efd9a6;
+  --red: #a02c25;
+  --blue: #1f5f8b;
+  --ochre: #f2b33d;
+  --ok: #2e7a33;
+  --okbg: #e4f4e2;
+  --bad: #b3261e;
+  --badbg: #fde3df;
+
+  /* Landschap in de hero */
+  --sky1: #ffc76e;
+  --sky2: #ffeccb;
+  --far: #b98d78;
+  --smoke: #f3ece4;
+  --hill: #a8b56e;
+  --hill2: #93a35c;
+  --stone: #e7c48e;
+  --stone2: #c99f66;
+  --marble: #fbf6ee;
+  --marble2: #ddd0bf;
+  --tree: #3f6b34;
+  --ground: #dcb878;
+  --road: #c4a272;
+  --sun: #fff4c9;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #1a1312;
+    --ink: #f7efe7;
+    --soft: #cbb9ab;
+    --card: #2c211d;
+    --line: #4b3a32;
+    --red: #b8392f;
+    --blue: #5aa2d6;
+    --ok: #79c97c;
+    --okbg: #1d331f;
+    --bad: #ff9086;
+    --badbg: #3d1f1b;
+    --sky1: #2d1d3d;
+    --sky2: #8a4636;
+    --far: #4d3244;
+    --smoke: #8c7f86;
+    --hill: #3a4630;
+    --hill2: #2f3a28;
+    --stone: #9c7b55;
+    --stone2: #6f5439;
+    --marble: #d9cfc2;
+    --marble2: #b3a796;
+    --tree: #1f3a22;
+    --ground: #4a3424;
+    --road: #3a2a1e;
+    --sun: #f3e6c4;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #1a1312;
+  --ink: #f7efe7;
+  --soft: #cbb9ab;
+  --card: #2c211d;
+  --line: #4b3a32;
+  --red: #b8392f;
+  --blue: #5aa2d6;
+  --ok: #79c97c;
+  --okbg: #1d331f;
+  --bad: #ff9086;
+  --badbg: #3d1f1b;
+  --sky1: #2d1d3d;
+  --sky2: #8a4636;
+  --far: #4d3244;
+  --smoke: #8c7f86;
+  --hill: #3a4630;
+  --hill2: #2f3a28;
+  --stone: #9c7b55;
+  --stone2: #6f5439;
+  --marble: #d9cfc2;
+  --marble2: #b3a796;
+  --tree: #1f3a22;
+  --ground: #4a3424;
+  --road: #3a2a1e;
+  --sun: #f3e6c4;
+}
