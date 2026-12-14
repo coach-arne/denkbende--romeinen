@@ -1,0 +1,105 @@
+import type { Lesson } from '@/types/content';
+
+export const l19Lesson: Lesson = {
+  id: 'l19',
+  label: 'Les 19',
+  title: 'Romeinse goden',
+  pages: 'blz. 43',
+  icon: 'bolt',
+  period: 'roman',
+  supporting: true,
+  cards: [
+    {
+      title: 'Goden met twee namen',
+      text: 'In het begin geloven de Romeinen in <b>veel goden</b>. De goden brengen geluk, gezondheid en wijsheid. Bijna elke dag brengen de Romeinen <b>geschenken</b> naar een <b>tempel</b>. Veel Romeinse goden lijken op de <b>Griekse goden</b>, maar ze krijgen een <b>andere naam</b>. Je herkent elke god aan zijn <b>voorwerpen</b>, zoals een bliksemschicht of een drietand.',
+      goals: ['R29.1'],
+    },
+    {
+      title: 'De godentabel',
+      text: '',
+      blocks: [
+        {
+          kind: 'table',
+          headers: ['Griekse naam', 'God(in) van …', 'Voorwerpen', 'Romeinse naam'],
+          rows: [
+            ['Zeus', 'donder en bliksem, oppergod', 'staf en bliksemschichten', 'Jupiter'],
+            ['Hera', 'het huwelijk', 'scepter en een pauw', 'Juno'],
+            ['Apollo', 'licht en muziek', 'muziekinstrument en boog', 'Apollo'],
+            ['Artemis', 'de jacht', 'boog en pijlen', 'Diana'],
+            ['Ares', 'de oorlog', 'helm, schild en speer', 'Mars'],
+            ['Hermes', 'reizigers en handelaars', 'hoed en sandalen met vleugels', 'Mercurius'],
+            ['Hestia', 'huis en haard', 'vuur en ezel', 'Vesta'],
+            ['Aphrodite', 'liefde en schoonheid', 'lauwerkrans en schelp', 'Venus'],
+            ['Poseidon', 'de zee', 'drietand', 'Neptunus'],
+            ['Demeter', 'de landbouw', 'graanhalmen', 'Ceres'],
+            ['Athena', 'de wijsheid', 'uil, speer en schild', 'Minerva'],
+            ['Hephaistos', 'de smeden', 'hamer', 'Vulcanus'],
+          ],
+        },
+      ],
+      fact: 'Zes planeten zijn genoemd naar Romeinse goden. In de tabel vind je er vijf: <b>Mercurius, Venus, Mars, Jupiter</b> en <b>Neptunus</b>. De zesde is <b>Saturnus</b>. (Saturnus: )',
+      goals: ['R29.1'],
+    },
+  ],
+  questions: [
+    {
+      type: 'match',
+      question: 'Griekse naam en Romeinse naam',
+      pairs: [
+        ['Zeus', 'Jupiter'],
+        ['Poseidon', 'Neptunus'],
+        ['Ares', 'Mars'],
+        ['Aphrodite', 'Venus'],
+      ],
+      explanation: 'De Romeinen nemen de Griekse goden over, met een andere naam.',
+      goal: 'R29.1',
+    },
+    {
+      type: 'match',
+      question: 'Griekse naam en Romeinse naam',
+      pairs: [
+        ['Hera', 'Juno'],
+        ['Athena', 'Minerva'],
+        ['Hermes', 'Mercurius'],
+        ['Artemis', 'Diana'],
+      ],
+      explanation: 'Apollo heet bij de Grieken en de Romeinen hetzelfde.',
+      goal: 'R29.1',
+    },
+    {
+      type: 'mc',
+      question: 'Welke god herken je aan een drietand?',
+      answers: ['Neptunus (bij de Grieken Poseidon)', 'Jupiter', 'Mars', 'Mercurius'],
+      explanation: 'Neptunus is de god van de zee.',
+      goal: 'R29.1',
+    },
+    {
+      type: 'mc',
+      question: 'Welke god heeft een hoed en sandalen met vleugels?',
+      answers: ['Mercurius, de god van reizigers en handelaars', 'Vulcanus', 'Mars', 'Apollo'],
+      explanation: 'Bij de Grieken heet hij Hermes.',
+      goal: 'R29.1',
+    },
+    {
+      type: 'mc',
+      question: 'Welke godin hoort bij de uil?',
+      answers: ['Minerva (bij de Grieken Athena), godin van de wijsheid', 'Venus', 'Diana', 'Juno'],
+      explanation: 'De uil staat voor wijsheid.',
+      goal: 'R29.1',
+    },
+    {
+      type: 'mc',
+      question: 'Welke planeet is NIET genoemd naar een Romeinse god?',
+      answers: ['de Aarde', 'Mars', 'Venus', 'Jupiter'],
+      explanation: 'Mercurius, Venus, Mars, Jupiter, Saturnus en Neptunus zijn naar Romeinse goden genoemd.',
+      goal: 'R29.1',
+    },
+    {
+      type: 'mc',
+      question: 'Wat brengen de Romeinen bijna elke dag naar de tempel?',
+      answers: ['geschenken voor de goden', 'hun huiswerk', 'hun hond', 'hun bed'],
+      explanation: 'Zo hopen ze op geluk, gezondheid en wijsheid.',
+      goal: 'R29.1',
+    },
+  ],
+};

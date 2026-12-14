@@ -165,11 +165,321 @@
   margin: 8px 0 12px;
   font-size: 19px;
 }
-.fb ol {
+.fb ol,
+.fb ul {
   margin: 0 0 12px;
   padding-left: 24px;
   font-size: 18px;
 }
 .next {
   width: 100%;
+}
+
+/* Tikkaartjes (sorteren, groeperen, aanvullen) */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+.chip {
+  min-height: 48px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 3px solid var(--line);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.chip:disabled {
+  cursor: default;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}
+.chip.sel {
+  border-color: var(--ochre);
+  background: var(--bg);
+  box-shadow: 0 0 0 3px var(--ochre);
+}
+.shake {
+  animation: shake 0.4s;
+}
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+/* Bakjes */
+.bins {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+}
+.bin {
+  min-height: 96px;
+  padding: 8px;
+  border-radius: 16px;
+  border: 3px solid var(--bin, var(--line));
+  background: var(--card);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bin:active {
+  transform: scale(0.99);
+}
+.binHead {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--bin, var(--ink));
+  overflow-wrap: anywhere;
+}
+.binItems {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.binItem {
+  font-size: 15px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 10px;
+  background: var(--okbg);
+  border: 2px solid var(--ok);
+  overflow-wrap: anywhere;
+}
+.timeline {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -2px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.yearOne {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--red);
+  margin: 4px 0 0;
+}
+
+/* Piramide */
+.pyramidWrap {
+  margin: 8px 0 12px;
+}
+.pyramidLabel {
+  text-align: center;
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 700;
+  margin: 4px 0;
+}
+.pyramid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+}
+.pyramid li {
+  min-height: 52px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  border: 3px dashed var(--line);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-weight: 700;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+.pyramid li.filled {
+  border-style: solid;
+  background: var(--card);
+}
+
+/* Groeperen (drie woorden die samen horen) */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.tiles .chip {
+  min-height: 60px;
+  text-align: center;
+  font-size: 16px;
+  padding: 6px;
+}
+.tile0 {
+  background: #cfe8f7 !important;
+  border-color: var(--blue) !important;
+}
+.tile1 {
+  background: #f9d9d5 !important;
+  border-color: var(--red) !important;
+}
+.tile2 {
+  background: #fbe8b8 !important;
+  border-color: #b9851a !important;
+}
+.tile0,
+.tile1,
+.tile2 {
+  color: #2a1f1a;
+}
+
+/* Aanvullen */
+.cloze {
+  font-size: 20px;
+  line-height: 2.1;
+  margin: 8px 0;
+}
+.blank {
+  display: inline-block;
+  min-width: 96px;
+  min-height: 40px;
+  padding: 2px 10px;
+  margin: 0 3px;
+  border-radius: 10px;
+  border: 3px dashed var(--line);
+  background: var(--card);
+  font-size: 18px;
+  font-weight: 700;
+  vertical-align: middle;
+  text-align: center;
+}
+.blank.sel {
+  border-color: var(--ochre);
+  background: var(--bg);
+}
+.blank.ok {
+  border-style: solid;
+}
+
+/* Meerdere juiste antwoorden en bronnen */
+.check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.box {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 3px solid var(--soft);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  line-height: 1;
+}
+.chosen {
+  border-color: var(--ochre);
+  background: var(--bg);
+}
+.stepTitle {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 16px 0 8px;
+}
+.cause {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 3px solid var(--line);
+  font-size: 19px;
+}
+
+/* Kolomkoppen bij koppelen (oorzaak en gevolg) */
+.matchHeads {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  margin-bottom: 6px;
+  font-weight: 800;
+  color: var(--red);
+}
+
+/* Infofiche */
+.fieldCard {
+  margin: 0 0 14px;
+}
+.fieldLabel {
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--soft);
+}
+.fiche {
+  margin: 14px 0 0;
+  padding: 14px;
+  border-radius: 16px;
+  border: 3px solid var(--ochre);
+  background: var(--card);
+}
+.fiche h3 {
+  margin: 0 0 8px;
+}
+.fiche dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+}
+.fiche dl > div {
+  display: contents;
+}
+.fiche dt {
+  font-weight: 800;
+}
+.fiche dd {
+  margin: 0;
+}
+
+/* "Wie ben ik?" */
+.mascot {
+  width: 64px;
+  height: auto;
+  float: right;
+  margin: 0 0 8px 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shake {
+    animation: none;
+  }
+  .opt,
+  .mt,
+  .chip,
+  .bin,
+  .bar i {
+    transition: none;
+  }
+  .opt:active,
+  .mt:active,
+  .pool button:active,
+  .bin:active {
+    transform: none;
+  }
 }

@@ -1,4 +1,5 @@
-import type { Lesson, Question, Stars } from '@/types/content';
+import type { Lesson, NumeralLevel, Question, Stars } from '@/types/content';
+import { limitQuestion } from './limits';
 import { createNumeralQuestions } from './roman';
 import { shuffle } from './random';
 
@@ -22,9 +23,11 @@ export const takeQuestions = (lessons: readonly Lesson[], perLesson: number): Qu
   lessons.flatMap((lesson) =>
     shuffle(lesson.questions ?? [])
       .slice(0, perLesson)
-      .map((q) => ({ ...q, lessonId: lesson.id })),
+      .map((q) => ({ ...limitQuestion(q), lessonId: lesson.id })),
   );
 
 /** De vragen van één lesquiz: gegenereerd voor het cijferspel, anders 10 uit de reeks. */
-export const lessonQuizQuestions = (lesson: Lesson): Question[] =>
-  lesson.generated ? createNumeralQuestions(QUESTIONS_PER_QUIZ) : takeQuestions([lesson], QUESTIONS_PER_QUIZ);
+export const lessonQuizQuestions = (lesson: Lesson, level: NumeralLevel = 1): Question[] =>
+  lesson.generated
+    ? createNumeralQuestions(QUESTIONS_PER_QUIZ, level)
+    : takeQuestions([lesson], QUESTIONS_PER_QUIZ);

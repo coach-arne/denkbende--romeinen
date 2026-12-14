@@ -1,0 +1,38 @@
+.extras {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+.levels {
+  border: 3px solid var(--line);
+  border-radius: 16px;
+  padding: 8px 12px 12px;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.levels legend {
+  font-weight: 800;
+  padding: 0 6px;
+}
+.level {
+  font: inherit;
+  text-align: left;
+  display: grid;
+  gap: 2px;
+  min-height: 56px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  border: 3px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+.level small {
+  color: var(--soft);
+  font-size: 16px;
+}
+.active {
+  border-color: var(--red);
+  background: var(--okbg);
+}

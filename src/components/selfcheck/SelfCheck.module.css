@@ -1,0 +1,87 @@
+.bar {
+  height: 18px;
+  border-radius: 9px;
+  background: var(--line);
+  overflow: hidden;
+  margin: 8px 0 16px;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--ok);
+  transition: width 0.3s;
+}
+.lessonTitle {
+  font-size: 22px;
+  margin: 22px 0 8px;
+}
+.goals {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.goal {
+  background: var(--card);
+  border: 3px solid var(--line);
+  border-radius: 18px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 10px;
+}
+.text {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.4;
+}
+.text small {
+  color: var(--soft);
+  font-size: 14px;
+}
+.faces {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.face {
+  font: inherit;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-height: 72px;
+  padding: 6px;
+  border-radius: 14px;
+  border: 3px solid var(--line);
+  background: var(--bg);
+  color: var(--soft);
+  cursor: pointer;
+}
+.face span {
+  font-size: 15px;
+  font-weight: 700;
+}
+.level0 {
+  border-color: var(--bad);
+  background: var(--badbg);
+  color: var(--bad);
+}
+.level1 {
+  border-color: var(--ochre);
+  color: var(--ink);
+}
+.level2 {
+  border-color: var(--ok);
+  background: var(--okbg);
+  color: var(--ok);
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.footer {
+  margin-top: 22px;
+  font-weight: 700;
+  font-size: 19px;
+}

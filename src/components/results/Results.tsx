@@ -5,10 +5,10 @@ import { CoinIcon, StarRow } from '@/components/icons/Icons';
 import { Pullus } from '@/components/icons/Pullus';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { usePageReset } from '@/hooks/usePageReset';
-import { buildQuiz, buildRetryQuiz } from '@/lib/quiz';
+import { buildQuiz, buildRetryQuiz, quizBackPath } from '@/lib/quiz';
 import { startQuizAtom, type QuizSession } from '@/state/quiz';
 import { Confetti } from './Confetti';
-import { LessonBreakdown } from './LessonBreakdown';
+import { GoalBreakdown } from './GoalBreakdown';
 import styles from './Results.module.css';
 
 const MESSAGES = [
@@ -25,9 +25,10 @@ export const Results = ({ session }: { session: QuizSession }) => {
 
   const { stars, correct, total } = session.result;
   const { mode, wrong } = session;
+  const back = quizBackPath(mode);
 
   const playAgain = () => {
-    const setup = buildQuiz({ kind: mode.kind, id: mode.id });
+    const setup = buildQuiz({ kind: mode.kind, id: mode.id, level: mode.level });
     if (setup) startQuiz(setup);
   };
 
@@ -45,7 +46,7 @@ export const Results = ({ session }: { session: QuizSession }) => {
       <div className={styles.earn}>
         <CoinIcon />+{correct} munten
       </div>
-      {mode.kind === 'exam' && <LessonBreakdown perLesson={session.perLesson} />}
+      {(mode.kind === 'exam' || mode.kind === 'goal') && <GoalBreakdown perGoal={session.perGoal} />}
       <div className={styles.btns}>
         {wrong.length > 0 && (
           <Button onClick={() => startQuiz(buildRetryQuiz(mode, wrong))}>
@@ -55,8 +56,8 @@ export const Results = ({ session }: { session: QuizSession }) => {
         <Button variant={wrong.length > 0 ? 'secondary' : 'primary'} onClick={playAgain}>
           Nog eens spelen
         </Button>
-        <ButtonLink to="/" variant="secondary">
-          Terug naar de kaart
+        <ButtonLink to={back.to} variant="secondary">
+          {back.label}
         </ButtonLink>
       </div>
       {stars === 3 && <Confetti />}

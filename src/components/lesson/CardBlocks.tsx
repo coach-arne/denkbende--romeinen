@@ -24,15 +24,24 @@ const Groups = ({ groups }: { groups: RightsGroup[] }) => (
       <div key={g.name} className={styles.col}>
         <h3>{g.name}</h3>
         <p>
-          <YesNoIcon yes={g.free} /> {g.free ? 'vrij' : 'niet vrij'} &nbsp; <YesNoIcon yes={g.vote} />{' '}
-          {g.vote ? 'mag stemmen' : 'mag niet stemmen'}
+          <YesNoIcon yes={g.free} /> {g.free ? 'vrij' : 'niet vrij'}
+          {g.vote !== undefined && (
+            <>
+              {' '}
+              &nbsp; <YesNoIcon yes={g.vote} /> {g.vote ? 'mag stemmen' : 'mag niet stemmen'}
+            </>
+          )}
         </p>
-        <p>
-          <b>Mag:</b> {g.may}
-        </p>
-        <p>
-          <b>Moet:</b> {g.must}
-        </p>
+        {g.may && (
+          <p>
+            <b>Mag:</b> {g.may}
+          </p>
+        )}
+        {g.must && (
+          <p>
+            <b>Moet:</b> {g.must}
+          </p>
+        )}
       </div>
     ))}
   </div>
@@ -68,6 +77,29 @@ export const CardBlock = ({ block }: { block: Block }) => {
       );
     case 'groups':
       return <Groups groups={block.groups} />;
+    case 'table':
+      return (
+        <div className={styles.tableWrap}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                {block.headers.map((header, i) => (
+                  <RichText key={i} as="th" html={header} />
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row, r) => (
+                <tr key={r}>
+                  {row.map((cell, c) => (
+                    <RichText key={c} as="td" html={cell} />
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
     case 'numerals':
       return (
         <div className={cx(styles.nums, block.greek && styles.greek)}>

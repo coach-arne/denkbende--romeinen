@@ -37,6 +37,7 @@ describe('takeQuestions', () => {
       question: `${id}-${i}`,
       value: true,
       explanation: '',
+      goal: 'herhaling' as const,
     })),
   });
 

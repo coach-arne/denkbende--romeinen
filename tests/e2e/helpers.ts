@@ -33,7 +33,7 @@ const answerGenerated = async (page: Page, text: string, right: boolean): Promis
   if (toRomanMatch?.[1]) correct = toRoman(Number(toRomanMatch[1]));
   else if (toNumberMatch?.[1]) {
     const numeral = toNumberMatch[1];
-    correct = String(Array.from({ length: 1000 }, (_, i) => i + 1).find((n) => toRoman(n) === numeral));
+    correct = String(Array.from({ length: 3999 }, (_, i) => i + 1).find((n) => toRoman(n) === numeral));
   } else return false;
 
   if (right) await click(page, correct);
@@ -76,9 +76,11 @@ export const answerCurrentQuestion = async (
         await click(page, left);
         await click(page, explanation);
       }
-    } else {
+    } else if (q.type === 'order') {
       const order = right ? q.items : [...q.items].reverse();
       for (const item of order) await click(page, item);
+    } else {
+      throw new Error(`De e2e-hulp kan vraagtype "${q.type}" nog niet beantwoorden: ${q.question}`);
     }
   }
 

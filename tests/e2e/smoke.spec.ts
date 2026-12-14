@@ -43,7 +43,7 @@ test.describe('opmaak (Safari-regressie)', () => {
 
   test('toont alle lessen en toetsen op de kaart', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('main a[href^="/les/"]')).toHaveCount(10);
+    await expect(page.locator('main a[href^="/les/"]')).toHaveCount(19);
     await expect(page.locator('main a[href^="/toets/"]')).toHaveCount(3);
   });
 

@@ -1,15 +1,34 @@
 import { describe, expect, it } from 'vitest';
 import type { MultipleChoiceQuestion, OrderQuestion, TrueFalseQuestion } from '@/types/content';
-import { createChoiceOptions, createPresentation, questionSpeech } from './presentation';
+import {
+  createChoiceOptions,
+  createMultiOptions,
+  createPresentation,
+  createSourceOptions,
+  questionSpeech,
+} from './presentation';
 
 const mc: MultipleChoiceQuestion = {
   type: 'mc',
   question: 'Wat?',
   explanation: '',
+  goal: 'herhaling',
   answers: ['juist', 'fout 1', 'fout 2', 'fout 3'],
 };
-const tf: TrueFalseQuestion = { type: 'tf', question: 'Klopt het?', explanation: '', value: false };
-const order: OrderQuestion = { type: 'order', question: 'Volgorde', explanation: '', items: ['a', 'b', 'c'] };
+const tf: TrueFalseQuestion = {
+  type: 'tf',
+  question: 'Klopt het?',
+  explanation: '',
+  goal: 'herhaling',
+  value: false,
+};
+const order: OrderQuestion = {
+  type: 'order',
+  question: 'Volgorde',
+  explanation: '',
+  goal: 'herhaling',
+  items: ['a', 'b', 'c'],
+};
 
 describe('createChoiceOptions', () => {
   it('heeft precies één juist antwoord, het eerste uit de data', () => {
@@ -33,6 +52,7 @@ describe('createPresentation', () => {
       type: 'match',
       question: '',
       explanation: '',
+      goal: 'herhaling' as const,
       pairs: [
         ['a', '1'],
         ['b', '2'],
@@ -59,5 +79,46 @@ describe('questionSpeech', () => {
   });
   it('vraagt bij waar/niet waar om een keuze', () => {
     expect(questionSpeech(tf, createPresentation(tf))).toBe('Klopt het? Waar of niet waar?');
+  });
+});
+
+describe('nieuwe vraagtypes', () => {
+  const base = { question: '?', explanation: '.', goal: 'herhaling' as const };
+
+  it('zet bij meerdere juiste antwoorden de eerste n als juist', () => {
+    const options = createMultiOptions({ ...base, type: 'multi', answers: ['a', 'b', 'c', 'd'], n: 2 });
+    expect(
+      options
+        .filter((o) => o.correct)
+        .map((o) => o.label)
+        .sort(),
+    ).toEqual(['a', 'b']);
+    expect(options).toHaveLength(4);
+  });
+
+  it('zet bij een bronvraag het eerste bewijs als juist', () => {
+    const options = createSourceOptions({
+      ...base,
+      type: 'source',
+      source: 'een steen',
+      kind: 'ongeschreven',
+      proves: ['juist', 'fout 1', 'fout 2'],
+    } as never);
+    expect(options.filter((o) => o.correct).map((o) => o.label)).toEqual(['juist']);
+  });
+
+  it('maakt een presentatie voor elk nieuw type', () => {
+    expect(createPresentation({ ...base, type: 'multi', answers: ['a', 'b', 'c'], n: 1 }).type).toBe('multi');
+    expect(
+      createPresentation({
+        ...base,
+        type: 'sort',
+        bins: ['x', 'y'],
+        items: [
+          ['a', 0],
+          ['b', 1],
+        ],
+      }).type,
+    ).toBe('sort');
   });
 });

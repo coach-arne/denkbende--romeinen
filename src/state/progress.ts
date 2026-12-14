@@ -9,7 +9,7 @@ import {
 } from '@/lib/progressStorage';
 import { MAX_STARS, totalStars } from '@/lib/scoring';
 import { safeLocalStorage } from '@/lib/storage';
-import type { Progress, Stars } from '@/types/content';
+import type { GoalCode, NumeralLevel, Progress, SelfCheckLevel, Stars } from '@/types/content';
 
 /** Synchrone opslag die de oorspronkelijke bestandsvorm (s/d/snd) leest en schrijft. */
 const progressStorage = {
@@ -35,6 +35,18 @@ export const soundEnabledAtom = atom((get) => get(progressAtom).sound === 1);
 export const starsByIdAtom = atom((get) => get(progressAtom).stars);
 export const totalStarsAtom = atom((get) => totalStars(get(progressAtom).stars, scoredIds));
 
+export const selfCheckAtom = atom((get) => get(progressAtom).selfCheck);
+export const numeralLevelAtom = atom((get) => get(progressAtom).numeralLevel);
+
+/** Bewaart hoe goed het kind een leerdoel kent ("Ken of kan ik het?"). */
+export const setSelfCheckAtom = atom(null, (_get, set, update: { goal: GoalCode; level: SelfCheckLevel }) => {
+  set(progressAtom, (p) => ({ ...p, selfCheck: { ...p.selfCheck, [update.goal]: update.level } }));
+});
+
+export const setNumeralLevelAtom = atom(null, (_get, set, level: NumeralLevel) => {
+  set(progressAtom, (p) => ({ ...p, numeralLevel: level }));
+});
+
 export const toggleSoundAtom = atom(null, (_get, set) => {
   set(progressAtom, (p) => ({ ...p, sound: p.sound === 1 ? 0 : 1 }));
 });
@@ -52,7 +64,7 @@ export const recordOutcomeAtom = atom(null, (_get, set, outcome: QuizOutcome) =>
   }));
 });
 
-/** Wist sterren en munten, maar behoudt de geluidsvoorkeur. */
+/** Wist sterren, munten en zelfcontrole, maar behoudt de geluidsvoorkeur en het niveau van het cijferspel. */
 export const resetProgressAtom = atom(null, (_get, set) => {
-  set(progressAtom, (p) => ({ ...DEFAULT_PROGRESS, sound: p.sound }));
+  set(progressAtom, (p) => ({ ...DEFAULT_PROGRESS, sound: p.sound, numeralLevel: p.numeralLevel }));
 });

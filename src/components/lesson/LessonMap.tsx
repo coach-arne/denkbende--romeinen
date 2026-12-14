@@ -35,6 +35,37 @@ export const LessonMap = () => (
             <LessonTile key={l.id} item={l} to={`/les/${l.id}`} />
           ))}
       </Section>
+      <Section title="Herhaling" accent="var(--tree)">
+        {allLessons
+          .filter((l) => l.period === 'review')
+          .map((l) => (
+            <LessonTile key={l.id} item={l} to={`/les/${l.id}`} />
+          ))}
+      </Section>
+      <Section title="Woorden en doelen" accent="var(--blue)">
+        <LessonTile
+          item={{
+            id: 'woordenboek',
+            label: 'Woordenboek',
+            title: 'Woorden met flipcards',
+            pages: '',
+            icon: 'tab',
+          }}
+          to="/woordenboek"
+          hideStars
+        />
+        <LessonTile
+          item={{
+            id: 'ken-ik-het',
+            label: 'Zelfcontrole',
+            title: 'Ken of kan ik het?',
+            pages: '',
+            icon: 'laurel',
+          }}
+          to="/ken-ik-het"
+          hideStars
+        />
+      </Section>
       <Section title="Grote oefentoetsen" accent="var(--ochre)">
         {exams.map((e) => (
           <LessonTile key={e.id} item={e} to={`/toets/${e.id}`} variant="exam" />

@@ -2,25 +2,27 @@ import { useState } from 'react';
 import { useFlash } from '@/hooks/useFlash';
 import { useTone } from '@/hooks/useTone';
 import { cx } from '@/lib/classNames';
-import type { MatchQuestion as MatchQuestionData } from '@/types/content';
+import { withinMisses } from '@/lib/grading';
 import type { AnswerOutcome } from './types';
 import styles from './Quiz.module.css';
 
 type Props = {
-  question: MatchQuestionData;
+  pairs: [string, string][];
   left: number[];
   right: number[];
+  /** Koppen boven de twee kolommen, bv. Oorzaak en Gevolg. */
+  headings?: [string, string];
   onAnswer: (outcome: AnswerOutcome) => void;
 };
 
 /** Koppelvraag: tik links een woord, dan rechts de uitleg. Eén fout mag nog voor "goed". */
-export const MatchQuestion = ({ question, left, right, onAnswer }: Props) => {
+export const MatchQuestion = ({ pairs, left, right, headings, onAnswer }: Props) => {
   const [selected, setSelected] = useState<number | null>(null);
   const [matched, setMatched] = useState<number[]>([]);
   const [misses, setMisses] = useState(0);
   const { isFlashing, flash } = useFlash();
   const tone = useTone();
-  const finished = matched.length === question.pairs.length;
+  const finished = matched.length === pairs.length;
 
   const selectLeft = (index: number) => {
     if (!finished) setSelected(index);
@@ -37,7 +39,7 @@ export const MatchQuestion = ({ question, left, right, onAnswer }: Props) => {
       const nextMatched = [...matched, index];
       setMatched(nextMatched);
       setSelected(null);
-      if (nextMatched.length === question.pairs.length) onAnswer({ ok: misses <= 1, misses });
+      if (nextMatched.length === pairs.length) onAnswer({ ok: withinMisses(misses), misses });
       else tone(true);
     } else {
       setMisses(misses + 1);
@@ -48,6 +50,12 @@ export const MatchQuestion = ({ question, left, right, onAnswer }: Props) => {
 
   return (
     <>
+      {headings && (
+        <div className={styles.matchHeads} aria-hidden="true">
+          <span>{headings[0]}</span>
+          <span>{headings[1]}</span>
+        </div>
+      )}
       <div className={styles.match}>
         <div>
           {left.map((i) => (
@@ -62,7 +70,7 @@ export const MatchQuestion = ({ question, left, right, onAnswer }: Props) => {
               disabled={matched.includes(i)}
               onClick={() => selectLeft(i)}
             >
-              {question.pairs[i]?.[0]}
+              {pairs[i]?.[0]}
             </button>
           ))}
         </div>
@@ -75,7 +83,7 @@ export const MatchQuestion = ({ question, left, right, onAnswer }: Props) => {
               disabled={matched.includes(i)}
               onClick={() => chooseRight(i)}
             >
-              {question.pairs[i]?.[1]}
+              {pairs[i]?.[1]}
             </button>
           ))}
         </div>

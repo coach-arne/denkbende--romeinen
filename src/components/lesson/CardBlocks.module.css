@@ -88,3 +88,26 @@
     'Times New Roman',
     serif;
 }
+
+.tableWrap {
+  margin: 6px 0 10px;
+  /* De godentabel is breed: op een smal scherm schuift alleen de tabel, niet de hele pagina. */
+  overflow-x: auto;
+}
+.table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.table th,
+.table td {
+  padding: 8px 10px;
+  border-bottom: 2px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.table th {
+  color: var(--red);
+  font-size: 15px;
+}

@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import type { Card } from '@/types/content';
-import { cardSpeech, describeGroup, spellOut, stripHtml, toParagraphs } from './text';
+import {
+  cardSpeech,
+  describeGroup,
+  keysFoundIn,
+  spellOut,
+  splitByKeys,
+  stripHtml,
+  toParagraphs,
+} from './text';
 
 describe('stripHtml', () => {
   it('haalt tags, entiteiten en dubbele spaties weg', () => {
@@ -50,5 +58,28 @@ describe('cardSpeech', () => {
   });
   it('gebruikt blocksSpeech in plaats van de afgeleide blokken', () => {
     expect(cardSpeech({ ...card, blocksSpeech: 'anders' })).toBe('Titel. Dit is vet. anders Weetje: Leuk!');
+  });
+});
+
+describe('splitByKeys', () => {
+  it('maakt kernwoorden apart, ook met hoofdletters', () => {
+    expect(splitByKeys('Democratie is macht aan het volk.', ['democratie', 'volk'])).toEqual([
+      { text: 'Democratie', isKey: true },
+      { text: ' is macht aan het ', isKey: false },
+      { text: 'volk', isKey: true },
+      { text: '.', isKey: false },
+    ]);
+  });
+  it('geeft één stuk zonder kernwoorden', () => {
+    expect(splitByKeys('Hallo', [])).toEqual([{ text: 'Hallo', isKey: false }]);
+  });
+  it('gaat veilig om met speciale tekens', () => {
+    expect(splitByKeys('a (b) c', ['(b)'])[1]).toEqual({ text: '(b)', isKey: true });
+  });
+});
+
+describe('keysFoundIn', () => {
+  it('vindt de kernwoorden in een getypt antwoord', () => {
+    expect(keysFoundIn('Het volk stemt', ['volk', 'stemmen', 'Stemt'])).toEqual(['volk', 'Stemt']);
   });
 });

@@ -1,6 +1,6 @@
 import { createStore } from 'jotai';
 import { describe, expect, it } from 'vitest';
-import { buildQuiz, buildRetryQuiz } from '@/lib/quiz';
+import { buildQuiz, buildRetryQuiz, countsForStars } from '@/lib/quiz';
 import { progressAtom } from '@/state/progress';
 import { advanceQuizAtom, answerQuestionAtom, quizAtom, startQuizAtom } from '@/state/quiz';
 
@@ -50,13 +50,32 @@ describe('quiz-state', () => {
     expect(store.get(progressAtom).stars.l15).toBe(3);
   });
 
-  it('registreert scores per les bij een toets', () => {
+  it('registreert scores per leerdoel bij een toets', () => {
     const store = createStore();
     store.set(startQuizAtom, buildQuiz({ kind: 'exam', id: 'toets-g' })!);
-    playThrough(store, 12);
-    const perLesson = store.get(quizAtom)!.perLesson;
-    expect(Object.keys(perLesson).sort()).toEqual(['g10', 'g12', 'g3', 'g7']);
-    expect(Object.values(perLesson).every(([right, total]) => right === total && total === 3)).toBe(true);
+    playThrough(store, 13);
+    const { perGoal } = store.get(quizAtom)!;
+    expect(Object.keys(perGoal)).toHaveLength(12);
+    expect(perGoal['G10.1']).toEqual([2, 2]);
+    expect(Object.values(perGoal).every((score) => score?.[0] === score?.[1])).toBe(true);
+  });
+
+  it('geeft bij "Test het" geen sterren, maar wel munten', () => {
+    const store = createStore();
+    const setup = buildQuiz({ kind: 'goal', id: 'G3.2' });
+    expect(setup?.questions.length).toBeGreaterThanOrEqual(1);
+    store.set(startQuizAtom, setup!);
+    playThrough(store, setup!.questions.length);
+    const progress = store.get(progressAtom);
+    expect(progress.stars).toEqual({});
+    expect(progress.coins).toBe(setup!.questions.length);
+    expect(setup!.questions.every((q) => q.goal === 'G3.2')).toBe(true);
+  });
+
+  it('oefent 10 woorden uit het woordenboek zonder sterren', () => {
+    const setup = buildQuiz({ kind: 'words', id: 'woorden' });
+    expect(setup?.questions).toHaveLength(10);
+    expect(countsForStars(setup!.mode)).toBe(false);
   });
 
   it('geeft undefined voor een onbekende les', () => {

@@ -1,7 +1,7 @@
 import { atom } from 'jotai';
-import type { QuizMode, QuizSetup } from '@/lib/quiz';
+import { countsForStars, type QuizMode, type QuizSetup } from '@/lib/quiz';
 import { starsFor } from '@/lib/scoring';
-import type { Question, Stars } from '@/types/content';
+import type { GoalCode, Question, Stars } from '@/types/content';
 import { recordOutcomeAtom } from './progress';
 
 export type QuizResult = { stars: Stars; correct: number; total: number };
@@ -15,6 +15,8 @@ export type QuizSession = {
   wrong: Question[];
   /** Per les: [juist, totaal]. Gebruikt voor het overzicht na een grote toets. */
   perLesson: Record<string, [number, number]>;
+  /** Per leerdoel: [juist, totaal]. Gebruikt voor het overzicht na een grote toets. */
+  perGoal: Partial<Record<GoalCode, [number, number]>>;
   /** Pas gevuld als de laatste vraag is beantwoord. */
   result?: QuizResult;
 };
@@ -27,7 +29,7 @@ export const currentQuestionAtom = atom((get) => {
 });
 
 export const startQuizAtom = atom(null, (_get, set, setup: QuizSetup) => {
-  set(quizAtom, { ...setup, index: 0, correct: 0, wrong: [], perLesson: {} });
+  set(quizAtom, { ...setup, index: 0, correct: 0, wrong: [], perLesson: {}, perGoal: {} });
 });
 
 export const endQuizAtom = atom(null, (_get, set) => {
@@ -41,11 +43,13 @@ export const answerQuestionAtom = atom(null, (get, set, isCorrect: boolean) => {
   if (!session || !question) return;
   const key = question.lessonId ?? 'x';
   const [right, total] = session.perLesson[key] ?? [0, 0];
+  const [goalRight, goalTotal] = session.perGoal[question.goal] ?? [0, 0];
   set(quizAtom, {
     ...session,
     correct: session.correct + (isCorrect ? 1 : 0),
     wrong: isCorrect ? session.wrong : [...session.wrong, question],
     perLesson: { ...session.perLesson, [key]: [right + (isCorrect ? 1 : 0), total + 1] },
+    perGoal: { ...session.perGoal, [question.goal]: [goalRight + (isCorrect ? 1 : 0), goalTotal + 1] },
   });
 });
 
@@ -63,7 +67,7 @@ export const advanceQuizAtom = atom(null, (get, set) => {
     id: session.mode.id,
     stars,
     coins: session.correct,
-    countsForStars: !session.mode.retry,
+    countsForStars: countsForStars(session.mode),
   });
   set(quizAtom, { ...session, result: { stars, correct: session.correct, total } });
 });

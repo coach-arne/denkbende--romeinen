@@ -20,9 +20,11 @@ export const LessonCard = ({ card, icon, position, total }: LessonCardProps) => 
       </div>
       <SpeakButton text={cardSpeech(card)} />
     </div>
-    {toParagraphs(card.text).map((paragraph) => (
-      <RichText key={paragraph} as="p" className={styles.text} html={paragraph} />
-    ))}
+    {toParagraphs(card.text)
+      .filter(Boolean)
+      .map((paragraph) => (
+        <RichText key={paragraph} as="p" className={styles.text} html={paragraph} />
+      ))}
     {card.blocks?.map((block, i) => (
       <CardBlock key={i} block={block} />
     ))}

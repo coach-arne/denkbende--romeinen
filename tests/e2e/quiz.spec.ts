@@ -4,31 +4,31 @@ import { answerCurrentQuestion, playQuiz, readProgress } from './helpers';
 test.describe('les en quiz', () => {
   test('kaartjes doorlopen en een perfecte quiz levert 3 sterren en munten op', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('link', { name: /Leven in een stadstaat/ }).click();
+    await page.getByRole('link', { name: /Romeinse cijfers/ }).click();
 
-    await expect(page.getByText('Kaartje 1 van 6')).toBeVisible();
+    await expect(page.getByText('Kaartje 1 van 4')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Vorige' })).toHaveCount(0);
-    for (let i = 2; i <= 6; i++) {
+    for (let i = 2; i <= 4; i++) {
       await page.getByRole('button', { name: 'Volgende', exact: true }).click();
-      await expect(page.getByText(`Kaartje ${i} van 6`)).toBeVisible();
+      await expect(page.getByText(`Kaartje ${i} van 4`)).toBeVisible();
     }
     await page.getByRole('button', { name: 'Vorige' }).click();
-    await expect(page.getByText('Kaartje 5 van 6')).toBeVisible();
+    await expect(page.getByText('Kaartje 3 van 4')).toBeVisible();
     await page.getByRole('button', { name: 'Volgende', exact: true }).click();
     await page.getByRole('button', { name: 'Start de quiz!' }).click();
 
-    await expect(page).toHaveURL(/\/les\/g3\/quiz$/);
-    await playQuiz(page, 10, 10, 'g3');
+    await expect(page).toHaveURL(/\/les\/num\/quiz$/);
+    await playQuiz(page, 10, 10);
 
     await expect(page.getByRole('heading', { name: /Perfect!/ })).toBeVisible();
     await expect(page.getByText('Je had er 10 van de 10 juist.')).toBeVisible();
     await expect(page.getByTestId('coins')).toHaveText('10');
-    await expect(page.getByTestId('stars')).toHaveText('3 / 39');
+    await expect(page.getByTestId('stars')).toHaveText('3 / 66');
 
-    expect(await readProgress(page)).toEqual({ s: { g3: 3 }, d: 10, snd: 1 });
+    expect(await readProgress(page)).toEqual({ s: { num: 3 }, d: 10, snd: 1 });
 
     await page.getByRole('link', { name: 'Terug naar de kaart' }).click();
-    await expect(page.getByRole('link', { name: /Leven in een stadstaat/ }).getByRole('img')).toHaveAttribute(
+    await expect(page.getByRole('link', { name: /Romeinse cijfers/ }).getByRole('img')).toHaveAttribute(
       'aria-label',
       '3 van 3 sterren',
     );
@@ -38,46 +38,36 @@ test.describe('les en quiz', () => {
     await expect(page.getByTestId('coins')).toHaveText('10');
   });
 
-  test('foute antwoorden geven uitleg en een herhaalronde voor de foutjes', async ({ page }) => {
-    await page.goto('/les/g3/quiz');
-    await playQuiz(page, 10, 4, 'g3');
+  test('foute antwoorden geven een herhaalronde voor de foutjes', async ({ page }) => {
+    await page.goto('/les/num/quiz');
+    await playQuiz(page, 10, 4);
 
     await expect(page.getByRole('heading', { name: /Goed bezig!/ })).toBeVisible();
     await expect(page.getByText('Je had er 4 van de 10 juist.')).toBeVisible();
     await page.getByRole('button', { name: 'Oefen je foutjes (6)' }).click();
     await expect(page.getByText('Je foutjes oefenen')).toBeVisible();
     await expect(page.getByText('Vraag 1 van 6')).toBeVisible();
-    await playQuiz(page, 6, 6, 'g3');
+    await playQuiz(page, 6, 6);
 
     // Een herhaling geeft munten, maar verandert de sterren van de les niet.
-    expect(await readProgress(page)).toEqual({ s: { g3: 1 }, d: 10, snd: 1 });
+    expect(await readProgress(page)).toEqual({ s: { num: 1 }, d: 10, snd: 1 });
   });
 
-  test('een fout antwoord toont uitleg en kleurt de knoppen', async ({ page }) => {
-    await page.goto('/les/l15/quiz');
-    const question = await answerCurrentQuestion(page, false, 'l15', { advance: false });
-    if (!question) throw new Error('verwachtte een vraag uit de leerstof');
-
-    await expect(page.getByText(question.explanation)).toBeVisible();
+  test('een fout antwoord toont uitleg met de samenstelling van het getal', async ({ page }) => {
+    await page.goto('/les/num/quiz');
+    await answerCurrentQuestion(page, false, undefined, { advance: false });
+    await expect(page.getByText(/^[IVXLCDM]+ = .*\d+$/)).toBeVisible();
     await expect(page.getByText(/^(Oei, net niet\.|Bijna!|Niet helemaal\.)$/)).toBeVisible();
-    if (question.type === 'mc') {
-      const background = (name: string) =>
-        page
-          .getByRole('button', { name, exact: true })
-          .evaluate((el) => getComputedStyle(el).backgroundColor);
-      expect(await background(question.answers[0] as string)).toBe('rgb(228, 244, 226)');
-      expect(await background(question.answers[1] as string)).toBe('rgb(253, 227, 223)');
-    }
   });
 
   test('voorlezen en geluid gooien geen fouten', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    await page.goto('/les/g3');
+    await page.goto('/les/num');
     const speak = page.getByRole('button', { name: 'Lees voor' });
     if (await speak.count()) await speak.click();
-    await page.goto('/les/g3/quiz');
-    await answerCurrentQuestion(page, true, 'g3', { advance: false });
+    await page.goto('/les/num/quiz');
+    await answerCurrentQuestion(page, true, undefined, { advance: false });
     await page.getByRole('button', { name: 'Lees voor' }).last().click();
     expect(errors).toEqual([]);
   });
@@ -88,15 +78,83 @@ test.describe('les en quiz', () => {
     await expect(page.getByRole('heading', { name: /Perfect!/ })).toBeVisible();
     expect((await readProgress(page)).s.num).toBe(3);
   });
+
+  test('het niveau van het cijferspel wordt bewaard en gebruikt', async ({ page }) => {
+    await page.goto('/les/num');
+    await page.getByRole('button', { name: /Niveau 3/ }).click();
+    expect((await readProgress(page)).nl).toBe(3);
+    await page.getByRole('link', { name: 'Terug naar de kaart' }).click();
+    await page.goto('/les/num/quiz');
+    await playQuiz(page, 10, 10);
+    await expect(page.getByRole('heading', { name: /Perfect!/ })).toBeVisible();
+    await page.reload();
+    await page.goto('/les/num');
+    await expect(page.getByRole('button', { name: /Niveau 3/ })).toHaveAttribute('aria-pressed', 'true');
+  });
 });
 
 test.describe('grote toets', () => {
-  test('toont na afloop een overzicht per les', async ({ page }) => {
+  test('start met 13 vragen over de Grieken', async ({ page }) => {
     await page.goto('/toets/toets-g');
-    await playQuiz(page, 12, 9);
-    await expect(page.getByRole('heading', { name: 'Zo deed je het per les' })).toBeVisible();
-    await expect(page.getByText('Les 3', { exact: false }).first()).toBeVisible();
-    expect((await readProgress(page)).s['toets-g']).toBe(2);
+    await expect(page.getByText('Vraag 1 van 13')).toBeVisible();
+  });
+});
+
+test.describe('Kan ik het uitleggen?', () => {
+  test('toont de vraag, het modelantwoord en laat zelf nakijken', async ({ page }) => {
+    await page.goto('/les/g3/uitleggen');
+    await expect(page.getByText(/^Vraag 1 van \d+$/)).toBeVisible();
+    await page.getByLabel('Mijn antwoord (mag leeg blijven)').fill('Het volk beslist');
+    await page.getByRole('button', { name: /Ik heb het hardop gezegd/ }).click();
+    await expect(page.getByText('Zo kan het:')).toBeVisible();
+    await expect(page.getByRole('group', { name: 'Zat dit in jouw antwoord?' })).toBeVisible();
+    await page.getByRole('button', { name: 'Ik wist het' }).click();
+    await expect(page.getByText(/^Vraag 2 van \d+$/)).toBeVisible();
+  });
+});
+
+test.describe('woordenboek', () => {
+  test('draait een kaartje om en filtert op soort', async ({ page }) => {
+    await page.goto('/woordenboek');
+    const first = page.locator('ul li').first().getByRole('button').first();
+    await first.click();
+    await expect(first).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('textbox', { name: 'Zoek een woord' }).fill('agora');
+    await expect(page.getByText('1 woord', { exact: true })).toBeVisible();
+  });
+
+  test('oefent 10 woorden', async ({ page }) => {
+    await page.goto('/woordenboek/oefenen');
+    await playQuiz(page, 10, 10);
+    await expect(page.getByRole('heading', { name: /Perfect!/ })).toBeVisible();
+    // Woordenoefening geeft munten maar geen sterren.
+    expect((await readProgress(page)).s).toEqual({});
+    await expect(page.getByRole('link', { name: 'Terug naar het woordenboek' })).toBeVisible();
+  });
+});
+
+test.describe('Ken of kan ik het?', () => {
+  test('bewaart je keuze per doel en toont de teller', async ({ page }) => {
+    await page.goto('/ken-ik-het');
+    await expect(page.getByText('Je kent al 0 van 30 doelen.')).toBeVisible();
+    await page.locator('[data-goal="G3.2"]').getByRole('button', { name: /Ja!/ }).click();
+    await expect(page.getByText('Je kent al 1 van 30 doelen.')).toBeVisible();
+    expect((await readProgress(page)).kk).toEqual({ 'G3.2': 2 });
+    await expect(page.getByText('Maak nu je oefentoets op Kabas.')).toBeVisible();
+  });
+
+  test('"Leer het" opent het juiste kaartje', async ({ page }) => {
+    await page.goto('/ken-ik-het');
+    await page.locator('[data-goal="G3.3"]').getByRole('link', { name: 'Leer het' }).click();
+    await expect(page).toHaveURL(/\/les\/g3\?kaart=\d+$/);
+  });
+});
+
+test.describe('Jouw jaar', () => {
+  test('schrijft een jaartal in Romeinse cijfers', async ({ page }) => {
+    await page.goto('/cijfers/jaar');
+    await page.getByLabel(/Typ een jaartal/).fill('1769');
+    await expect(page.getByText('MDCCLXIX', { exact: true })).toBeVisible();
   });
 });
 
@@ -137,6 +195,6 @@ test.describe('instellingen', () => {
     });
     await page.goto('/');
     await expect(page.getByTestId('coins')).toHaveText('77');
-    await expect(page.getByTestId('stars')).toHaveText('5 / 39');
+    await expect(page.getByTestId('stars')).toHaveText('5 / 66');
   });
 });

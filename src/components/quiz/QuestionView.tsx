@@ -1,5 +1,6 @@
 import { useSetAtom } from 'jotai';
 import { useState } from 'react';
+import { Pullus } from '@/components/icons/Pullus';
 import { Breadcrumb } from '@/components/layout/Breadcrumb';
 import { Stage } from '@/components/layout/Page';
 import { SpeakButton } from '@/components/ui/SpeakButton';
@@ -9,9 +10,7 @@ import { createPresentation, questionSpeech } from '@/lib/presentation';
 import { advanceQuizAtom, answerQuestionAtom, type QuizSession } from '@/state/quiz';
 import type { Question } from '@/types/content';
 import { Feedback } from './Feedback';
-import { MatchQuestion } from './MatchQuestion';
-import { MultipleChoice } from './MultipleChoice';
-import { OrderQuestion } from './OrderQuestion';
+import { QuestionBody } from './QuestionBody';
 import type { AnswerOutcome } from './types';
 import styles from './Quiz.module.css';
 
@@ -54,22 +53,10 @@ export const QuestionView = ({ session, question }: Props) => {
         </span>
         <SpeakButton text={questionSpeech(question, presentation)} />
       </div>
+      {question.type === 'mc' && question.mascot && <Pullus className={styles.mascot} />}
       <h2 className={styles.question}>{question.question}</h2>
 
-      {presentation.type === 'choice' && (question.type === 'mc' || question.type === 'tf') && (
-        <MultipleChoice question={question} options={presentation.options} onAnswer={handleAnswer} />
-      )}
-      {presentation.type === 'match' && question.type === 'match' && (
-        <MatchQuestion
-          question={question}
-          left={presentation.left}
-          right={presentation.right}
-          onAnswer={handleAnswer}
-        />
-      )}
-      {presentation.type === 'order' && question.type === 'order' && (
-        <OrderQuestion question={question} pool={presentation.pool} onAnswer={handleAnswer} />
-      )}
+      <QuestionBody question={question} presentation={presentation} onAnswer={handleAnswer} />
 
       <div aria-live="polite">
         {outcome && (
